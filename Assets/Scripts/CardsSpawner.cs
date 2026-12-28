@@ -14,9 +14,9 @@ public class CardsSpawner : MonoBehaviour
 
     private void Awake()
     {
-        _variables = FindFirstObjectByType<GameVariables>();
+        _variables = FindAnyObjectByType<GameVariables>();
         _cardCollector = GetComponent<CardCollector>();
-        _messageController = FindFirstObjectByType<MessageController>();
+        _messageController = FindAnyObjectByType<MessageController>();
     }
 
     public void Start()

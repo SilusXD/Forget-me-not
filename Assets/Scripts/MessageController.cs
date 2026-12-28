@@ -11,8 +11,8 @@ public class MessageController : MonoBehaviour
 
     private void Awake()
     {
-        _variables = FindFirstObjectByType<GameVariables>();
-        _cardCollector = FindFirstObjectByType<CardCollector>();
+        _variables = FindAnyObjectByType<GameVariables>();
+        _cardCollector = FindAnyObjectByType<CardCollector>();
     }
 
     public void ShowMessageShuffle()

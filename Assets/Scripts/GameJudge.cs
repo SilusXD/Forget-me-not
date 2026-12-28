@@ -20,8 +20,8 @@ public class GameJudge : MonoBehaviour
 
     private void Awake()
     {
-        _variables = FindFirstObjectByType<GameVariables>();
-        _pause = FindFirstObjectByType<Pause>();
+        _variables = FindAnyObjectByType<GameVariables>();
+        _pause = FindAnyObjectByType<Pause>();
     }
 
     void Start()

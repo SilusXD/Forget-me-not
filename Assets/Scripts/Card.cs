@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent (typeof(SpriteRenderer), typeof(BoxCollider2D))]
 public class Card : MonoBehaviour
@@ -15,15 +16,32 @@ public class Card : MonoBehaviour
 
     private void Awake()
     {
-        _variables = FindFirstObjectByType<GameVariables>();
+        _variables = FindAnyObjectByType<GameVariables>();
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _animation = GetComponent<Animation>();
         _boxCollider2D = GetComponent<BoxCollider2D>();
     }
 
-    private void OnMouseDown()
+    private void Update()
     {
-        if(_variables.openedCards.Count < GameProperties.countOfClosedCards)
+        if (!_boxCollider2D.enabled)
+        {
+            return;
+        }
+
+        Pointer pointer = Pointer.current;
+        if (pointer == null || !pointer.press.wasPressedThisFrame)
+        {
+            return;
+        }
+
+        Vector3 worldPosition = Camera.main.ScreenToWorldPoint(pointer.position.ReadValue());
+        if (!_boxCollider2D.OverlapPoint(worldPosition))
+        {
+            return;
+        }
+
+        if (_variables.openedCards.Count < GameProperties.countOfClosedCards)
         {
             _variables.cardsIsCompared = false;
             DisableCollider();

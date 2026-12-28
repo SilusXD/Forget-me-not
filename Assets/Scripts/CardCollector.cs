@@ -8,7 +8,7 @@ public class CardCollector : MonoBehaviour
 
     private void Awake()
     {
-        _variables = FindFirstObjectByType<GameVariables>();
+        _variables = FindAnyObjectByType<GameVariables>();
     }
 
     public bool IsCardsOpened()
@@ -18,7 +18,7 @@ public class CardCollector : MonoBehaviour
 
     public void CompareCards()
     {
-        List<Card> cards = new List<Card>(FindObjectsByType<Card>(FindObjectsSortMode.None));
+        List<Card> cards = new List<Card>(FindObjectsByType<Card>());
         cards.ForEach(x => x.DisableCollider());
 
         bool isMatch = true;

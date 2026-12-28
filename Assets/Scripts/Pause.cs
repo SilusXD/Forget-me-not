@@ -36,7 +36,7 @@ public class Pause : MonoBehaviour
 
     public void HideMenu()
     {
-        _cards = FindObjectsByType<Card>(FindObjectsSortMode.None).ToList();
+        _cards = FindObjectsByType<Card>().ToList();
 
         _active = !_active;
         _gameMenu.SetActive(_active);
@@ -55,7 +55,7 @@ public class Pause : MonoBehaviour
 
     public void PauseGame()
     {
-        _cards = FindObjectsByType<Card>(FindObjectsSortMode.None).ToList();
+        _cards = FindObjectsByType<Card>().ToList();
 
         foreach (Card card in _cards)
         {
