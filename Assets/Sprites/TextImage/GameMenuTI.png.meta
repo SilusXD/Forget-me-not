@@ -1,0 +1,416 @@
+fileFormatVersion: 2
+guid: f84c2e998e9a07d4999d82a94c7ef68a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8096930407142639629
+    second: GameMenuTI_0
+  - first:
+      213: -593541213580810755
+    second: GameMenuTI_1
+  - first:
+      213: 5224108933446188803
+    second: GameMenuTI_2
+  - first:
+      213: -5180246060661809436
+    second: GameMenuTI_3
+  - first:
+      213: -5986542604743301032
+    second: GameMenuTI_4
+  - first:
+      213: -4280253547317308082
+    second: GameMenuTI_5
+  - first:
+      213: -2543318549479958398
+    second: GameMenuTI_6
+  - first:
+      213: 8115524817915832452
+    second: GameMenuTI_7
+  - first:
+      213: -4271234783861701750
+    second: GameMenuTI_8
+  - first:
+      213: 5021274485726366650
+    second: GameMenuTI_9
+  - first:
+      213: -5358203107132568552
+    second: GameMenuTI_10
+  - first:
+      213: -7383404675177348777
+    second: GameMenuTI_11
+  - first:
+      213: 6375616177140947089
+    second: GameMenuTI_12
+  - first:
+      213: 7443396316472578142
+    second: GameMenuTI_13
+  - first:
+      213: 7991911639837701451
+    second: GameMenuTI_14
+  - first:
+      213: -728357098507662378
+    second: GameMenuTI_15
+  - first:
+      213: 1784246593502089866
+    second: GameMenuTI_16
+  - first:
+      213: -1899014606657667510
+    second: GameMenuTI_17
+  - first:
+      213: 361035920666020441
+    second: GameMenuTI_18
+  - first:
+      213: 2469311475954630724
+    second: GameMenuTI_19
+  - first:
+      213: -2457513008980443525
+    second: GameMenuTI_20
+  - first:
+      213: 1558995704393784386
+    second: GameMenuTI_21
+  - first:
+      213: -5818279216484528888
+    second: GameMenuTI_22
+  - first:
+      213: -4200449223121327906
+    second: GameMenuTI_23
+  - first:
+      213: -4669405562885913861
+    second: GameMenuTI_24
+  - first:
+      213: -8069530016285614860
+    second: GameMenuTI_25
+  - first:
+      213: -8722834156033083066
+    second: GameMenuTI_26
+  - first:
+      213: -6138318654683535574
+    second: GameMenuTI_27
+  - first:
+      213: -7218333141841960463
+    second: GameMenuTI_28
+  - first:
+      213: 464576304660810124
+    second: GameMenuTI_29
+  - first:
+      213: -6008295226730166558
+    second: GameMenuTI_30
+  - first:
+      213: -720662671592983798
+    second: GameMenuTI_31
+  - first:
+      213: -8238491099969249242
+    second: GameMenuTI_32
+  - first:
+      213: -3499153293300924802
+    second: GameMenuTI_33
+  - first:
+      213: -7184774953173027877
+    second: GameMenuTI_34
+  - first:
+      213: -2149166427543129469
+    second: GameMenuTI_35
+  - first:
+      213: -8699670090052233752
+    second: GameMenuTI_36
+  - first:
+      213: -6424775417330905051
+    second: GameMenuTI_37
+  - first:
+      213: 87862129473913
+    second: GameMenuTI_38
+  - first:
+      213: -190424213939917111
+    second: GameMenuTI_39
+  - first:
+      213: 9034746418002007460
+    second: GameMenuTI_40
+  - first:
+      213: -1024792281981181514
+    second: GameMenuTI_41
+  - first:
+      213: -2376100376930719636
+    second: GameMenuTI_42
+  - first:
+      213: 7074947250062928716
+    second: GameMenuTI_43
+  - first:
+      213: 9086515983436611900
+    second: GameMenuTI_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GameMenuTI_0
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 150
+        width: 550
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df526f4396153c7f0800000000000000
+      internalID: -593541213580810755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameMenuTI_1
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 150
+        width: 625
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abbc3797a862fa540800000000000000
+      internalID: 5021274485726366650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameMenuTI_2
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 150
+        width: 620
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b45f5d02b49f8ee60800000000000000
+      internalID: 7991911639837701451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameMenuTI_3
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 20
+        width: 370
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c890f5a00b1827600800000000000000
+      internalID: 464576304660810124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameMenuTI_4
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 20
+        width: 296
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5985b5520944780800000000000000
+      internalID: -8699670090052233752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameMenuTI_5
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 20
+        width: 515
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 979340ff8ef400000800000000000000
+      internalID: 87862129473913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 977628f044fa7254d81a33714de6b59a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GameMenuTI_0: -593541213580810755
+      GameMenuTI_1: 5021274485726366650
+      GameMenuTI_2: 7991911639837701451
+      GameMenuTI_3: 464576304660810124
+      GameMenuTI_4: -8699670090052233752
+      GameMenuTI_5: 87862129473913
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

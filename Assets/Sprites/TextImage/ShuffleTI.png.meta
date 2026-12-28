@@ -1,0 +1,284 @@
+fileFormatVersion: 2
+guid: d2713b1e08edf184faabbe0df475e3d4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5177877893994774749
+    second: ShuffleTI_0
+  - first:
+      213: -6144790634605469636
+    second: ShuffleTI_1
+  - first:
+      213: -5562357230651293552
+    second: ShuffleTI_2
+  - first:
+      213: -3702142940940165743
+    second: ShuffleTI_3
+  - first:
+      213: 480076973568844737
+    second: ShuffleTI_4
+  - first:
+      213: -258252228643461896
+    second: ShuffleTI_5
+  - first:
+      213: -7946846987302972978
+    second: ShuffleTI_6
+  - first:
+      213: 760777996100415002
+    second: ShuffleTI_7
+  - first:
+      213: 655849389251252445
+    second: ShuffleTI_8
+  - first:
+      213: -8998747899816037958
+    second: ShuffleTI_9
+  - first:
+      213: -7455437234613883405
+    second: ShuffleTI_10
+  - first:
+      213: -7700875322781602080
+    second: ShuffleTI_11
+  - first:
+      213: 8162262079749753956
+    second: ShuffleTI_12
+  - first:
+      213: 5182417514069048308
+    second: ShuffleTI_13
+  - first:
+      213: -8400557648226034200
+    second: ShuffleTI_14
+  - first:
+      213: -6019397314518501712
+    second: ShuffleTI_15
+  - first:
+      213: -1691793537634879874
+    second: ShuffleTI_16
+  - first:
+      213: -6743458556524644282
+    second: ShuffleTI_17
+  - first:
+      213: -2412880177195927468
+    second: ShuffleTI_18
+  - first:
+      213: 1434250590110811710
+    second: ShuffleTI_19
+  - first:
+      213: -7163648734146381838
+    second: ShuffleTI_20
+  - first:
+      213: 7833292565141567696
+    second: ShuffleTI_21
+  - first:
+      213: 7882171193507556213
+    second: ShuffleTI_22
+  - first:
+      213: 7899018228192899457
+    second: ShuffleTI_23
+  - first:
+      213: 206213756858411495
+    second: ShuffleTI_24
+  - first:
+      213: -2896171029330833269
+    second: ShuffleTI_25
+  - first:
+      213: -5338544785151690414
+    second: ShuffleTI_26
+  - first:
+      213: 8129348622898651443
+    second: ShuffleTI_27
+  - first:
+      213: -7577046272547532140
+    second: ShuffleTI_28
+  - first:
+      213: 4037707398813901658
+    second: ShuffleTI_29
+  - first:
+      213: -59749813038025274
+    second: ShuffleTI_30
+  - first:
+      213: 3867558645979697421
+    second: ShuffleTI_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ShuffleTI_0
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 16
+        width: 933
+        height: 240
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd008e1d2848bd740800000000000000
+      internalID: 5177877893994774749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShuffleTI_1
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 24
+        width: 390
+        height: 240
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e76b8f3bdba8588e0800000000000000
+      internalID: -1691793537634879874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 671f61b6e071b6740b1c3d018c557576
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ShuffleTI_1: -1691793537634879874
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

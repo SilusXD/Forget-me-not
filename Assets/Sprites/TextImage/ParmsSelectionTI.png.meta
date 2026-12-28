@@ -1,0 +1,535 @@
+fileFormatVersion: 2
+guid: 9eb64750208e44e4bb4bfc2035f65663
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7799957879330292382
+    second: ParmsSelectionTI_0
+  - first:
+      213: 9093625815391432884
+    second: ParmsSelectionTI_1
+  - first:
+      213: -5846989207666343500
+    second: ParmsSelectionTI_2
+  - first:
+      213: 5192270371402367584
+    second: ParmsSelectionTI_3
+  - first:
+      213: 3772634988351260209
+    second: ParmsSelectionTI_4
+  - first:
+      213: -9139875625877088401
+    second: ParmsSelectionTI_5
+  - first:
+      213: 2889050122101289863
+    second: ParmsSelectionTI_6
+  - first:
+      213: -2325039327597246426
+    second: ParmsSelectionTI_7
+  - first:
+      213: 6594055778633448611
+    second: ParmsSelectionTI_8
+  - first:
+      213: 2311023148425820880
+    second: ParmsSelectionTI_9
+  - first:
+      213: 4846970210859359904
+    second: ParmsSelectionTI_10
+  - first:
+      213: 1822000044424501700
+    second: ParmsSelectionTI_11
+  - first:
+      213: 3523212454827376243
+    second: ParmsSelectionTI_12
+  - first:
+      213: -171185503891712014
+    second: ParmsSelectionTI_13
+  - first:
+      213: 897480740498432611
+    second: ParmsSelectionTI_14
+  - first:
+      213: 949626273129602081
+    second: ParmsSelectionTI_15
+  - first:
+      213: -5278614896853687729
+    second: ParmsSelectionTI_16
+  - first:
+      213: -7866984276456278428
+    second: ParmsSelectionTI_17
+  - first:
+      213: 375189922003853299
+    second: ParmsSelectionTI_18
+  - first:
+      213: 3493188613758742129
+    second: ParmsSelectionTI_19
+  - first:
+      213: -6676707156211075012
+    second: ParmsSelectionTI_20
+  - first:
+      213: 1540771861200835121
+    second: ParmsSelectionTI_21
+  - first:
+      213: -3314408929104900532
+    second: ParmsSelectionTI_22
+  - first:
+      213: -4848263850306519169
+    second: ParmsSelectionTI_23
+  - first:
+      213: 2497668554013982116
+    second: ParmsSelectionTI_24
+  - first:
+      213: 8069361354473412562
+    second: ParmsSelectionTI_25
+  - first:
+      213: 544027251821362154
+    second: ParmsSelectionTI_26
+  - first:
+      213: -7814463627378605809
+    second: ParmsSelectionTI_27
+  - first:
+      213: -3033490950550051189
+    second: ParmsSelectionTI_28
+  - first:
+      213: -8863227527526836379
+    second: ParmsSelectionTI_29
+  - first:
+      213: 2165826514698351601
+    second: ParmsSelectionTI_30
+  - first:
+      213: 2887154774462762913
+    second: ParmsSelectionTI_31
+  - first:
+      213: 8281555288616372106
+    second: ParmsSelectionTI_32
+  - first:
+      213: -7511746440597447145
+    second: ParmsSelectionTI_33
+  - first:
+      213: -4096967715337200652
+    second: ParmsSelectionTI_34
+  - first:
+      213: -871737333885696003
+    second: ParmsSelectionTI_35
+  - first:
+      213: 8046379817064507907
+    second: ParmsSelectionTI_36
+  - first:
+      213: -8138838617761570168
+    second: ParmsSelectionTI_37
+  - first:
+      213: 5559580374959836632
+    second: ParmsSelectionTI_38
+  - first:
+      213: 4827449715953979878
+    second: ParmsSelectionTI_39
+  - first:
+      213: 3805946251150491432
+    second: ParmsSelectionTI_40
+  - first:
+      213: 6369903521770544126
+    second: ParmsSelectionTI_41
+  - first:
+      213: -477335526034130304
+    second: ParmsSelectionTI_42
+  - first:
+      213: -2220119547156976191
+    second: ParmsSelectionTI_43
+  - first:
+      213: -8750138039287005629
+    second: ParmsSelectionTI_44
+  - first:
+      213: -4723508078801785281
+    second: ParmsSelectionTI_45
+  - first:
+      213: 8843969873837116959
+    second: ParmsSelectionTI_46
+  - first:
+      213: -7731631850411586606
+    second: ParmsSelectionTI_47
+  - first:
+      213: -9041915476454412693
+    second: ParmsSelectionTI_48
+  - first:
+      213: -5371739515291427109
+    second: ParmsSelectionTI_49
+  - first:
+      213: -1042757138554422842
+    second: ParmsSelectionTI_50
+  - first:
+      213: 4508503572832012897
+    second: ParmsSelectionTI_51
+  - first:
+      213: -9013482242314962957
+    second: ParmsSelectionTI_52
+  - first:
+      213: 421308726483955858
+    second: ParmsSelectionTI_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ParmsSelectionTI_0
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 170
+        width: 303
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e92cd748d540f3c60800000000000000
+      internalID: 7799957879330292382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParmsSelectionTI_1
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 170
+        width: 373
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67585c1b83a82180800000000000000
+      internalID: -9139875625877088401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParmsSelectionTI_2
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 170
+        width: 408
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae1c27f9b5e34340800000000000000
+      internalID: 4846970210859359904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParmsSelectionTI_3
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 170
+        width: 355
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4263f6f7b79eb6b0800000000000000
+      internalID: -5278614896853687729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParmsSelectionTI_4
+      rect:
+        serializedVersion: 2
+        x: 1841
+        y: 170
+        width: 651
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1321bca28dbe16510800000000000000
+      internalID: 1540771861200835121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParmsSelectionTI_5
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 17
+        width: 220
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1af0d6778fb311820800000000000000
+      internalID: 2887154774462762913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParmsSelectionTI_6
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 17
+        width: 407
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df70c447387f6e3f0800000000000000
+      internalID: -871737333885696003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParmsSelectionTI_7
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 17
+        width: 241
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb94acf081766850800000000000000
+      internalID: 6369903521770544126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParmsSelectionTI_8
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 17
+        width: 283
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34e3aa040d3419680800000000000000
+      internalID: -8750138039287005629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ParmsSelectionTI_9
+      rect:
+        serializedVersion: 2
+        x: 1461
+        y: 17
+        width: 376
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6ee3d0c7c9a48280800000000000000
+      internalID: -9041915476454412693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9cfd8a275a9268241840fb5fd2733f34
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ParmsSelectionTI_0: 7799957879330292382
+      ParmsSelectionTI_1: -9139875625877088401
+      ParmsSelectionTI_2: 4846970210859359904
+      ParmsSelectionTI_3: -5278614896853687729
+      ParmsSelectionTI_4: 1540771861200835121
+      ParmsSelectionTI_5: 2887154774462762913
+      ParmsSelectionTI_6: -871737333885696003
+      ParmsSelectionTI_7: 6369903521770544126
+      ParmsSelectionTI_8: -8750138039287005629
+      ParmsSelectionTI_9: -9041915476454412693
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
