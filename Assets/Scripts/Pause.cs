@@ -1,22 +1,39 @@
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
-public sealed class Pause : MonoBehaviour
+public sealed class Pause : ToolkitController
 {
-    [SerializeField] private GameObject _gameMenu;
-    [SerializeField] private Sprite _pause;
-    [SerializeField] private Sprite _play;
-
     private GameRound _round;
-    private Image _icon;
-    private Button _button;
+    private VisualElement _scrim;
+    private VisualElement _pausePanel;
+    private Button _pauseButton;
+    private Button _continueButton;
+    private Button _restartButton;
+    private Button _exitButton;
+    private Label _title;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         _round = FindAnyObjectByType<GameRound>();
-        _icon = GetComponentInParent<Image>();
-        _button = GetComponentInParent<Button>();
-        _gameMenu.SetActive(false);
+    }
+
+    protected override void Bind(VisualElement root)
+    {
+        _scrim = Find<VisualElement>("pause-scrim");
+        _pausePanel = Find<VisualElement>("pause-panel");
+        _pauseButton = Find<Button>("pause-button");
+        _continueButton = Find<Button>("resume-button");
+        _restartButton = Find<Button>("pause-restart-button");
+        _exitButton = Find<Button>("pause-menu-button");
+        _title = Find<Label>("pause-title");
+
+        SceneNavigator navigator = GetComponent<SceneNavigator>();
+        _pauseButton.clicked += ShowAndHide;
+        _continueButton.clicked += ShowAndHide;
+        _restartButton.clicked += navigator.RestartGame;
+        _exitButton.clicked += navigator.OpenMainMenu;
+        RefreshVisuals();
     }
 
     public void ShowAndHide()
@@ -38,16 +55,33 @@ public sealed class Pause : MonoBehaviour
 
     public void HandleGameEnded()
     {
-        _gameMenu.SetActive(false);
-        if (_button != null)
-            _button.enabled = false;
+        SetOverlayVisible(false);
+        if (_pauseButton != null)
+            _pauseButton.SetEnabled(false);
+    }
+
+    protected override void RefreshTexts()
+    {
+        _title.text = Localization.Get(UiText.GamePaused);
+        _continueButton.text = Localization.Get(UiText.GameContinue);
+        _restartButton.text = Localization.Get(UiText.GameRestart);
+        _exitButton.text = Localization.Get(UiText.GameExitToMenu);
     }
 
     private void RefreshVisuals()
     {
         bool paused = _round != null && _round.IsPaused;
-        _gameMenu.SetActive(paused);
-        if (_icon != null)
-            _icon.sprite = paused ? _play : _pause;
+        SetOverlayVisible(paused);
+        if (_pauseButton != null)
+            _pauseButton.EnableInClassList("is-paused", paused);
+    }
+
+    private void SetOverlayVisible(bool visible)
+    {
+        if (_scrim == null)
+            return;
+
+        _scrim.EnableInClassList("is-visible", visible);
+        _pausePanel.EnableInClassList("is-visible", visible);
     }
 }

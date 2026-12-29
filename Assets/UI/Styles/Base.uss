@@ -1,0 +1,84 @@
+.screen {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    background-color: #cdeee8;
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.fm-button {
+    height: 104px;
+    margin: 0;
+    padding: 0 24px;
+    border-width: 4px;
+    border-color: #294f88;
+    border-radius: 52px;
+    background-color: #7f86e8;
+    background-image: none;
+    color: #ffffff;
+    font-size: 44px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 3px 2px rgba(31, 47, 91, 0.42);
+    transition-property: background-color, border-color, scale;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+.fm-button:hover {
+    background-color: #929af4;
+    border-color: #dce8ff;
+}
+
+.fm-button:active {
+    background-color: #6872d3;
+    border-color: #24467a;
+    scale: 0.98 0.98;
+}
+
+.fm-button:disabled {
+    opacity: 0.5;
+}
+
+.primary-button {
+    background-color: #7d86ed;
+    border-color: #294f88;
+}
+
+.secondary-button {
+    background-color: #6f7ca8;
+}
+
+.modal-card {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: rgba(79, 83, 90, 0.98);
+    border-width: 5px;
+    border-color: #2d5086;
+    border-radius: 68px;
+    padding: 54px 56px 52px 56px;
+}
+
+.modal-card.is-visible {
+    display: flex;
+}
+
+.modal-title {
+    color: #f7f9ff;
+    font-size: 56px;
+    -unity-text-align: middle-center;
+    margin: 0 0 34px 0;
+    text-shadow: 0 4px 2px rgba(28, 40, 87, 0.55);
+}
+
+.modal-button {
+    width: 100%;
+    height: 108px;
+    margin: 0 0 24px 0;
+    flex-shrink: 0;
+}
+

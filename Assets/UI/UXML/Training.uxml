@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Styles/Base.uss" />
+    <Style src="../Styles/Training.uss" />
+    <ui:VisualElement name="training-screen" class="screen training-screen">
+        <ui:VisualElement class="training-layout">
+            <ui:VisualElement class="training-card">
+                <ui:VisualElement class="training-header">
+                    <ui:Button name="back-button" class="fm-button training-nav-button" />
+                    <ui:Label name="training-progress" class="training-progress" />
+                    <ui:Button name="exit-button" class="fm-button training-exit-button" />
+                </ui:VisualElement>
+                <ui:VisualElement name="step-image" class="step-image" />
+                <ui:Label name="step-text" class="step-text" />
+                <ui:VisualElement class="training-footer">
+                    <ui:Button name="next-button" class="fm-button training-next-button primary-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

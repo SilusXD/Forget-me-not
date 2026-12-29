@@ -1,0 +1,220 @@
+.game-ui {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    color: #ffffff;
+}
+
+.pause-scrim {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(20, 29, 46, 0.66);
+}
+
+.pause-scrim.is-visible {
+    display: flex;
+}
+
+.hud {
+    position: absolute;
+    left: 38px;
+    right: 38px;
+    top: 112px;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.pause-button {
+    width: 116px;
+    height: 116px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    border-width: 5px;
+    border-color: #294f88;
+    border-radius: 38px;
+    background-color: #7f86e8;
+    background-image: none;
+    transition-property: background-color, border-color, scale;
+    transition-duration: 0.12s;
+}
+
+.pause-button:hover {
+    background-color: #929af4;
+    border-color: #dce8ff;
+}
+
+.pause-button:active {
+    scale: 0.96 0.96;
+}
+
+.pause-button:disabled {
+    opacity: 0.45;
+}
+
+.pause-glyph {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.pause-bar {
+    width: 15px;
+    height: 46px;
+    margin: 0 5px 0 5px;
+    border-radius: 6px;
+    background-color: #ffffff;
+}
+
+.play-glyph {
+    display: none;
+    width: 0;
+    height: 0;
+    margin-left: 8px;
+    border-top-width: 21px;
+    border-bottom-width: 21px;
+    border-left-width: 34px;
+    border-right-width: 0;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: #ffffff;
+    border-right-color: transparent;
+}
+
+.pause-button.is-paused .pause-glyph {
+    display: none;
+}
+
+.pause-button.is-paused .play-glyph {
+    display: flex;
+}
+
+.hud-panel {
+    height: 116px;
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(56, 61, 69, 0.9);
+    border-width: 4px;
+    border-color: #2c4f84;
+    border-radius: 44px;
+    padding: 0 28px 0 28px;
+}
+
+.hud-stat {
+    min-width: 138px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px 0 8px;
+}
+
+.hud-stat-time {
+    min-width: 166px;
+}
+
+.hud-caption {
+    color: #d9e7ff;
+    font-size: 28px;
+    -unity-text-align: middle-center;
+    margin: 0 0 2px 0;
+}
+
+.hud-value {
+    color: #ffffff;
+    font-size: 42px;
+    -unity-text-align: middle-center;
+    margin: 0;
+}
+
+.hud-divider {
+    width: 3px;
+    height: 62px;
+    margin: 0 10px 0 10px;
+    border-radius: 2px;
+    background-color: rgba(203, 222, 255, 0.34);
+}
+
+.shuffle-layer {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.shuffle-layer.is-visible {
+    display: flex;
+}
+
+.shuffle-card {
+    color: #ffffff;
+    font-size: 52px;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(23, 43, 80, 0.65);
+    background-color: rgba(79, 84, 91, 0.97);
+    border-width: 5px;
+    border-color: #2d5086;
+    border-radius: 56px;
+    padding: 54px 68px 54px 68px;
+    white-space: nowrap;
+}
+
+.pause-panel {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 760px;
+    max-width: 84%;
+    translate: -50% -50%;
+}
+
+.end-layer {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(20, 29, 46, 0.7);
+}
+
+.end-layer.is-visible {
+    display: flex;
+}
+
+.end-card {
+    display: flex;
+    width: 800px;
+    max-width: 86%;
+    align-items: stretch;
+    padding-top: 58px;
+}
+
+.result-title {
+    color: #ff9891;
+    font-size: 88px;
+    -unity-text-align: middle-center;
+    margin: 0 0 46px 0;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(27, 52, 104, 0.85);
+    text-shadow: 0 7px 4px rgba(27, 55, 124, 0.8);
+}
+
+.result-win .result-title {
+    color: #a7e77f;
+}
+
+.result-defeat .result-title {
+    color: #ff9891;
+}

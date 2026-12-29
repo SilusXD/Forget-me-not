@@ -1,0 +1,52 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Styles/Base.uss" />
+    <Style src="../Styles/Game.uss" />
+    <ui:VisualElement name="game-ui" class="game-ui">
+        <ui:VisualElement name="pause-scrim" class="pause-scrim" />
+
+        <ui:VisualElement name="hud" class="hud">
+            <ui:Button name="pause-button" class="pause-button">
+                <ui:VisualElement class="pause-glyph">
+                    <ui:VisualElement class="pause-bar" />
+                    <ui:VisualElement class="pause-bar" />
+                </ui:VisualElement>
+                <ui:VisualElement class="play-glyph" />
+            </ui:Button>
+            <ui:VisualElement class="hud-panel">
+                <ui:VisualElement class="hud-stat">
+                    <ui:Label name="hud-group-caption" class="hud-caption" />
+                    <ui:Label name="hud-group-value" class="hud-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hud-divider" />
+                <ui:VisualElement class="hud-stat">
+                    <ui:Label name="hud-moves-caption" class="hud-caption" />
+                    <ui:Label name="hud-moves-value" class="hud-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hud-divider" />
+                <ui:VisualElement class="hud-stat hud-stat-time">
+                    <ui:Label name="hud-time-caption" class="hud-caption" />
+                    <ui:Label name="hud-time-value" class="hud-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="shuffle-message" class="shuffle-layer">
+            <ui:Label name="shuffle-label" class="shuffle-card" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="pause-panel" class="modal-card pause-panel">
+            <ui:Label name="pause-title" class="modal-title" />
+            <ui:Button name="resume-button" class="fm-button modal-button primary-button" />
+            <ui:Button name="pause-restart-button" class="fm-button modal-button" />
+            <ui:Button name="pause-menu-button" class="fm-button modal-button" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="end-menu" class="end-layer">
+            <ui:VisualElement class="modal-card end-card">
+                <ui:Label name="result-title" class="result-title" />
+                <ui:Button name="end-restart-button" class="fm-button modal-button primary-button" />
+                <ui:Button name="end-menu-button" class="fm-button modal-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

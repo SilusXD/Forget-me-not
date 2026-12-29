@@ -249,7 +249,7 @@ public sealed class GameRound : MonoBehaviour
             card.Flip(false);
         _openedCards.Clear();
 
-        MessageBox message = _messages.ShowShuffle();
+        _messages.ShowShuffle();
         float moveDelay = Mathf.Min(_shuffleMoveDelaySeconds, _shuffleMessageSeconds);
 
         yield return new WaitForSeconds(moveDelay);
@@ -261,7 +261,7 @@ public sealed class GameRound : MonoBehaviour
 
         yield return new WaitForSeconds(Mathf.Max(0f, _shuffleMessageSeconds - moveDelay));
 
-        message.Hide();
+        _messages.HideShuffle();
         _sequence = null;
 
         if (_phase == RoundPhase.Shuffling)

@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Styles/Base.uss" />
+    <Style src="../Styles/MainMenu.uss" />
+    <ui:VisualElement name="main-menu" class="screen menu-screen">
+        <ui:VisualElement class="menu-glow" />
+        <ui:VisualElement class="menu-content">
+            <ui:Label name="game-title" class="game-title" />
+            <ui:Label name="game-tagline" class="game-tagline" />
+            <ui:Button name="start-button" class="fm-button menu-button" />
+            <ui:Button name="training-button" class="fm-button menu-button" />
+            <ui:Button name="exit-button" class="fm-button menu-button" />
+            <ui:Button name="language-button" class="fm-button language-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

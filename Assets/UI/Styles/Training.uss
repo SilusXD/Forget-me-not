@@ -1,0 +1,100 @@
+.training-screen {
+    align-items: center;
+    justify-content: center;
+}
+
+.training-layout {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 0 28px 0;
+}
+
+.training-card {
+    width: 94%;
+    max-width: 1000px;
+    height: 90%;
+    max-height: 1800px;
+    min-height: 1120px;
+    background-color: rgba(79, 83, 88, 0.94);
+    border-width: 5px;
+    border-color: #2d5086;
+    border-radius: 68px;
+    padding: 28px 32px 30px 32px;
+}
+
+.training-header {
+    height: 88px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.training-progress {
+    flex-grow: 1;
+    color: #f7f9ff;
+    font-size: 38px;
+    -unity-text-align: middle-center;
+    margin: 0 12px 0 12px;
+    text-shadow: 0 3px 2px rgba(26, 42, 82, 0.55);
+}
+
+.training-nav-button,
+.training-exit-button {
+    height: 76px;
+    border-radius: 38px;
+    font-size: 34px;
+    padding: 0 28px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.training-nav-button {
+    min-width: 160px;
+    background-color: #6f7ca8;
+}
+
+.training-exit-button {
+    min-width: 160px;
+    background-color: #6f7ca8;
+}
+
+.step-image {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 380px;
+    margin: 22px 0 20px 0;
+    border-radius: 44px;
+    background-color: rgba(59, 65, 76, 0.72);
+    -unity-background-scale-mode: scale-to-fit;
+    background-position-x: 50%;
+    background-position-y: 50%;
+}
+
+.step-text {
+    min-height: 148px;
+    flex-shrink: 0;
+    color: #ffffff;
+    font-size: 36px;
+    -unity-text-align: upper-center;
+    white-space: normal;
+    margin: 0 20px 20px 20px;
+    text-shadow: 0 2px 1px rgba(24, 38, 72, 0.45);
+}
+
+.training-footer {
+    height: 92px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+.training-next-button {
+    width: 300px;
+    height: 90px;
+    margin: 0;
+    font-size: 40px;
+}

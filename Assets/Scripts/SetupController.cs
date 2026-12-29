@@ -1,158 +1,132 @@
-using System;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
-public sealed class SetupController : MonoBehaviour
+public sealed class SetupController : ToolkitController
 {
-    [Serializable]
-    private sealed class OptionRow
+    private readonly SetupSelection _selection = new SetupSelection();
+    private readonly Button[,] _optionButtons = new Button[3, 3];
+
+    private SceneNavigator _navigator;
+    private Label _title;
+    private Label[] _columnTitles;
+    private Button[] _groupButtons;
+    private Button _customSwitch;
+    private Label _customLabel;
+    private Button _back;
+    private Button _start;
+
+    protected override void Bind(VisualElement root)
     {
-        public GameObject cardsToggle;
-        public GameObject timeToggle;
-        public GameObject movesToggle;
-        public int cardCount;
-        public int timeSeconds;
-        public int moveCount;
+        _navigator = GetComponent<SceneNavigator>();
+        _title = Find<Label>("setup-title");
+        _columnTitles = new[]
+        {
+            Find<Label>("easy-title"),
+            Find<Label>("medium-title"),
+            Find<Label>("hard-title"),
+            Find<Label>("mode-title")
+        };
+        _customLabel = Find<Label>("custom-label");
+        _customSwitch = Find<Button>("custom-switch");
+        _groupButtons = new[] { Find<Button>("group-option-2"), Find<Button>("group-option-3") };
+        _back = Find<Button>("back-button");
+        _start = Find<Button>("start-button");
+
+        BindOptions(SetupCategory.Cards, 0, "cards-option-0", "cards-option-1", "cards-option-2");
+        BindOptions(SetupCategory.Time, 1, "time-option-0", "time-option-1", "time-option-2");
+        BindOptions(SetupCategory.Moves, 2, "moves-option-0", "moves-option-1", "moves-option-2");
+
+        _groupButtons[0].clicked += () => SetGroupSize(2);
+        _groupButtons[1].clicked += () => SetGroupSize(3);
+        _customSwitch.clicked += () =>
+        {
+            _selection.SetCustom(!_selection.IsCustom);
+            RefreshState();
+        };
+        _back.clicked += _navigator.OpenMainMenu;
+        _start.clicked += StartGame;
+        RefreshState();
     }
 
-    [SerializeField] private GameObject _twoCards;
-    [SerializeField] private GameObject _threeCards;
-    [SerializeField] private GameObject _switcher;
-    [SerializeField] private OptionRow _easy;
-    [SerializeField] private OptionRow _medium;
-    [SerializeField] private OptionRow _hard;
-    [SerializeField] private Sprite _onSprite;
-    [SerializeField] private Sprite _offSprite;
-    [SerializeField] private SceneNavigator _navigator;
-
-    private OptionRow[] _rows;
-    private Toggle[] _cardsToggles;
-    private Toggle[] _timeToggles;
-    private Toggle[] _movesToggles;
-    private TMP_Text[] _cardsLabels;
-
-    private Toggle _pairsToggle;
-    private Toggle _triplesToggle;
-    private Toggle _customToggle;
-    private Animation _customAnimation;
-    private Image _customImage;
-    private bool _applyingPreset;
-
-    private void Awake()
+    private void BindOptions(SetupCategory category, int categoryIndex, params string[] names)
     {
-        _rows = new[] { _easy, _medium, _hard };
-        _cardsToggles = new Toggle[_rows.Length];
-        _timeToggles = new Toggle[_rows.Length];
-        _movesToggles = new Toggle[_rows.Length];
-        _cardsLabels = new TMP_Text[_rows.Length];
-
-        _pairsToggle = _twoCards.GetComponent<Toggle>();
-        _triplesToggle = _threeCards.GetComponent<Toggle>();
-        _customToggle = _switcher.GetComponent<Toggle>();
-        _customAnimation = _switcher.GetComponent<Animation>();
-        _customImage = _switcher.transform.parent.GetComponent<Image>();
-
-        for (int i = 0; i < _rows.Length; i++)
+        for (int row = 0; row < names.Length; row++)
         {
-            OptionRow row = _rows[i];
-            _cardsToggles[i] = row.cardsToggle.GetComponent<Toggle>();
-            _timeToggles[i] = row.timeToggle.GetComponent<Toggle>();
-            _movesToggles[i] = row.movesToggle.GetComponent<Toggle>();
-            _cardsLabels[i] = row.cardsToggle.GetComponentInChildren<TMP_Text>(true);
-        }
-
-        _pairsToggle.onValueChanged.AddListener(OnModeChanged);
-        _triplesToggle.onValueChanged.AddListener(OnModeChanged);
-        _customToggle.onValueChanged.AddListener(OnCustomModeChanged);
-
-        for (int i = 0; i < _rows.Length; i++)
-        {
-            int rowIndex = i;
-            _cardsToggles[i].onValueChanged.AddListener(isOn => OnOptionChanged(rowIndex, isOn));
-            _timeToggles[i].onValueChanged.AddListener(isOn => OnOptionChanged(rowIndex, isOn));
-            _movesToggles[i].onValueChanged.AddListener(isOn => OnOptionChanged(rowIndex, isOn));
+            int capturedRow = row;
+            Button button = Find<Button>(names[row]);
+            _optionButtons[categoryIndex, row] = button;
+            button.clicked += () =>
+            {
+                _selection.Select(category, capturedRow);
+                RefreshState();
+            };
         }
     }
 
-    private void Start()
+    private void SetGroupSize(int groupSize)
     {
-        RefreshCardLabels();
-        ApplyCustomVisual(_customToggle.isOn);
+        _selection.SetGroupSize(groupSize);
+        RefreshState();
     }
 
-    private void OnModeChanged(bool _)
+    private void StartGame()
     {
-        RefreshCardLabels();
-    }
-
-    private void OnCustomModeChanged(bool isOn)
-    {
-        _customAnimation.Play(isOn ? "SwitchOn" : "SwitchOff");
-        ApplyCustomVisual(isOn);
-
-        if (!isOn)
-            ApplyPreset(_rows[0]);
-
-        RefreshCardLabels();
-    }
-
-    private void OnOptionChanged(int rowIndex, bool isOn)
-    {
-        if (_applyingPreset || !isOn || _customToggle.isOn)
-            return;
-
-        ApplyPreset(_rows[rowIndex]);
-        RefreshCardLabels();
-    }
-
-    private void ApplyPreset(OptionRow selectedRow)
-    {
-        _applyingPreset = true;
-        for (int i = 0; i < _rows.Length; i++)
-        {
-            bool isSelected = ReferenceEquals(_rows[i], selectedRow);
-            _cardsToggles[i].isOn = isSelected;
-            _timeToggles[i].isOn = isSelected;
-            _movesToggles[i].isOn = isSelected;
-        }
-        _applyingPreset = false;
-    }
-
-    private void RefreshCardLabels()
-    {
-        int groupSize = _triplesToggle.isOn ? 3 : 2;
-        for (int i = 0; i < _rows.Length; i++)
-        {
-            int playableCount = _rows[i].cardCount / groupSize * groupSize;
-            _cardsLabels[i].text = playableCount.ToString();
-        }
-    }
-
-    private void ApplyCustomVisual(bool isOn)
-    {
-        _customImage.sprite = isOn ? _onSprite : _offSprite;
-    }
-
-    public void StartGame()
-    {
-        int groupSize = _triplesToggle.isOn ? 3 : 2;
-        int cards = SelectedValue(_cardsToggles, row => row.cardCount);
-        int timeSeconds = SelectedValue(_timeToggles, row => row.timeSeconds);
-        int moves = SelectedValue(_movesToggles, row => row.moveCount);
-
-        GameSession.SetRules(new GameRules(cards, groupSize, timeSeconds, moves));
+        GameSession.SetRules(_selection.CreateRules());
         _navigator.OpenGame();
     }
 
-    private int SelectedValue(Toggle[] toggles, Func<OptionRow, int> getter)
+    private void RefreshState()
     {
-        for (int i = 0; i < toggles.Length; i++)
+        for (int category = 0; category < 3; category++)
         {
-            if (toggles[i].isOn)
-                return getter(_rows[i]);
+            for (int row = 0; row < 3; row++)
+            {
+                Button button = _optionButtons[category, row];
+                if (button == null)
+                    continue;
+
+                bool selected = _selection.SelectedRow((SetupCategory)category) == row;
+                SetClass(button, "is-selected", selected);
+
+                if ((SetupCategory)category == SetupCategory.Cards)
+                    button.text = _selection.PlayableCardCount(row).ToString();
+                else if ((SetupCategory)category == SetupCategory.Time)
+                    button.text = FormatTime(SetupSelection.OptionValue(SetupCategory.Time, row));
+                else
+                    button.text = SetupSelection.OptionValue(SetupCategory.Moves, row).ToString();
+            }
         }
 
-        throw new InvalidOperationException("No setup option is selected.");
+        SetClass(_groupButtons[0], "is-selected", _selection.GroupSize == 2);
+        SetClass(_groupButtons[1], "is-selected", _selection.GroupSize == 3);
+        _groupButtons[0].text = "2";
+        _groupButtons[1].text = "3";
+        SetClass(_customSwitch, "is-on", _selection.IsCustom);
+    }
+
+    protected override void RefreshTexts()
+    {
+        _title.text = Localization.Get(UiText.SetupTitle);
+        _columnTitles[0].text = Localization.Get(UiText.SetupEasy);
+        _columnTitles[1].text = Localization.Get(UiText.SetupMedium);
+        _columnTitles[2].text = Localization.Get(UiText.SetupHard);
+        _columnTitles[3].text = Localization.Get(UiText.SetupMode);
+        _customLabel.text = Localization.Get(UiText.SetupCustom);
+        _back.text = Localization.Get(UiText.SetupBack);
+        _start.text = Localization.Get(UiText.SetupStart);
+        RefreshState();
+    }
+
+    private static string FormatTime(int seconds)
+    {
+        return $"{seconds / 60}:{seconds % 60:00}";
+    }
+
+    private static void SetClass(VisualElement element, string className, bool enabled)
+    {
+        if (enabled)
+            element.AddToClassList(className);
+        else
+            element.RemoveFromClassList(className);
     }
 }

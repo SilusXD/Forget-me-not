@@ -1,0 +1,72 @@
+.menu-screen {
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-glow {
+    position: absolute;
+    left: 21%;
+    right: 21%;
+    top: 27%;
+    bottom: 25%;
+    border-radius: 260px;
+    background-color: rgba(236, 255, 250, 0.28);
+}
+
+.menu-content {
+    width: 760px;
+    max-width: 82%;
+    align-items: center;
+    margin-top: -40px;
+}
+
+.game-title {
+    color: #ffffff;
+    font-size: 88px;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: #285487;
+    text-shadow: 0 7px 3px rgba(29, 68, 119, 0.5);
+    margin: 0;
+    white-space: nowrap;
+}
+
+.game-tagline {
+    color: #275b82;
+    font-size: 36px;
+    -unity-text-align: middle-center;
+    margin: 6px 0 70px 0;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);
+}
+
+.menu-button {
+    width: 100%;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+}
+
+.language-button {
+    width: 300px;
+    height: 78px;
+    margin-top: 14px;
+    border-width: 3px;
+    border-color: #315d92;
+    border-radius: 39px;
+    background-color: rgba(47, 76, 113, 0.82);
+    color: #f7fbff;
+    font-size: 34px;
+    -unity-text-align: middle-center;
+    text-shadow: 0 2px 1px rgba(20, 37, 67, 0.5);
+    transition-property: background-color, border-color, scale;
+    transition-duration: 0.12s;
+}
+
+.language-button:hover {
+    background-color: rgba(40, 96, 143, 0.94);
+    border-color: #d7efff;
+}
+
+.language-button:active {
+    background-color: rgba(35, 71, 108, 0.96);
+    scale: 0.97 0.97;
+}

@@ -1,0 +1,44 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Styles/Base.uss" />
+    <Style src="../Styles/Setup.uss" />
+    <ui:VisualElement name="setup-screen" class="screen setup-screen">
+        <ui:VisualElement class="setup-layout">
+            <ui:VisualElement class="setup-card">
+                <ui:Label name="setup-title" class="setup-title" />
+                <ui:VisualElement class="preset-grid">
+                    <ui:VisualElement class="preset-column column-easy">
+                        <ui:Label name="easy-title" class="column-title" />
+                        <ui:Button name="cards-option-0" class="option-button" />
+                        <ui:Button name="time-option-0" class="option-button" />
+                        <ui:Button name="moves-option-0" class="option-button" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="preset-column column-medium">
+                        <ui:Label name="medium-title" class="column-title" />
+                        <ui:Button name="cards-option-1" class="option-button" />
+                        <ui:Button name="time-option-1" class="option-button" />
+                        <ui:Button name="moves-option-1" class="option-button" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="preset-column column-hard">
+                        <ui:Label name="hard-title" class="column-title" />
+                        <ui:Button name="cards-option-2" class="option-button" />
+                        <ui:Button name="time-option-2" class="option-button" />
+                        <ui:Button name="moves-option-2" class="option-button" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="preset-column column-mode">
+                        <ui:Label name="mode-title" class="column-title" />
+                        <ui:Button name="group-option-2" class="option-button" />
+                        <ui:Button name="group-option-3" class="option-button" />
+                        <ui:Button name="custom-switch" class="custom-switch">
+                            <ui:VisualElement name="custom-switch-knob" class="switch-knob" />
+                        </ui:Button>
+                        <ui:Label name="custom-label" class="custom-label" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="setup-footer">
+                    <ui:Button name="back-button" class="fm-button secondary-button footer-button" />
+                    <ui:Button name="start-button" class="fm-button primary-button footer-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -5,6 +5,7 @@
 | [gameplay.md](gameplay.md) | Правила, этапы партии, таймеры, пауза, перемешивание и результат |
 | [scripts.md](scripts.md) | Ответственность скриптов, сериализованные связи и точки входа |
 | [build.md](build.md) | Сцены, префабы, ввод, URP, build profiles, сборка и ручная проверка |
+| [ui-toolkit.md](ui-toolkit.md) | UXML/USS, Panel Renderer, локализация и адаптивные результаты |
 | [testing.md](testing.md) | Обязательный чек-лист регрессионного тестирования, включая UI и Device Simulator |
 
 ## Как устроена игра
@@ -23,8 +24,8 @@ MainMenu ──► ParamsSelection ──► Game
 
 1. **Правила и вычисления** — `GameRules`, `GameSession`, `BoardLogic`, `RoundRules`. Не зависят от сцены и покрыты EditMode-тестами.
 2. **Ход партии** — `GameRound` на `GameController`. Только он меняет этап, остаток времени и ходов, запускает и отменяет корутины и начисляет результат.
-3. **Представление** — `Card`, `CardsSpawner`, `GameJudge`, `Pause`, `MessageController`, `MessageBox`. Показывают состояние и выполняют команды контроллера.
-4. **Навигация и настройка** — `SceneNavigator`, `SetupController`, `TrainingController`.
+3. **Представление** — `Card`, `CardsSpawner`, `GameJudge`, `Pause`, `MessageController`. Показывают состояние и выполняют команды контроллера.
+4. **Навигация, настройка и локализация** — `SceneNavigator`, `SetupController`, `SetupSelection`, `TrainingController`, `Localization`.
 
 Основные связи:
 
@@ -37,7 +38,7 @@ Pointer ──► GameRound ──► Card (вид и геометрия)
                 │  ├──► CardsSpawner (создание поля и перестановка позиций)
                 │  ├──► GameJudge (текст и экран результата)
                 │  ├──► Pause (меню и иконка паузы)
-                │  └──► MessageController ──► MessageBox
+                │  └──► MessageController (слой сообщения UI Toolkit)
                 ▼
           Time.timeScale / результат
 ```

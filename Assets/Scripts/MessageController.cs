@@ -1,15 +1,39 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
-public sealed class MessageController : MonoBehaviour
+public sealed class MessageController : ToolkitController
 {
-    [SerializeField] private MessageBox _messageBoxPrefab;
-    [SerializeField] private Sprite _textImage;
-    [SerializeField] private Canvas _canvas;
+    private VisualElement _layer;
+    private Label _label;
+    private bool _shown;
 
-    public MessageBox ShowShuffle()
+    protected override void Bind(VisualElement root)
     {
-        MessageBox message = Instantiate(_messageBoxPrefab, _canvas.transform, false);
-        message.Show(_textImage);
-        return message;
+        _layer = Find<VisualElement>("shuffle-message");
+        _label = Find<Label>("shuffle-label");
+        RenderVisibility();
+    }
+
+    public void ShowShuffle()
+    {
+        _shown = true;
+        RenderVisibility();
+    }
+
+    public void HideShuffle()
+    {
+        _shown = false;
+        RenderVisibility();
+    }
+
+    protected override void RefreshTexts()
+    {
+        _label.text = Localization.Get(UiText.GameShuffle);
+    }
+
+    private void RenderVisibility()
+    {
+        if (_layer != null)
+            _layer.EnableInClassList("is-visible", _shown);
     }
 }
