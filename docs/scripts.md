@@ -1,218 +1,113 @@
-# Скрипты и функции
+# Скрипты и границы ответственности
 
-Все игровые скрипты лежат в `Assets/Scripts`. Ниже описаны назначение каждого файла, важные поля и поведение каждого метода. Unity сама вызывает методы `Awake`, `Start`, `Update`; остальные методы вызываются кодом, кнопками UI или Animation Events.
+В `Assets/Scripts` 13 игровых C#-файлов. Два файла в `Assets/Scripts/Core` собираются в отдельную сборку `Game.Core`, чтобы чистую логику можно было проверять EditMode-тестами без запуска сцены. Остальные входят в `Assembly-CSharp`.
 
-## Быстрый указатель
+## `Core`: правила без сцены
 
-| Скрипт | Где используется | Ответственность |
-|---|---|---|
-| `CameraSize.cs` | Камеры `MainMenu`, `ParamsSelection`, `Game` | Подгонка ортографической камеры под портретный экран |
-| `Card.cs` | `Card.prefab` | Нажатие, переворот и доступность одной карточки |
-| `CardCollector.cs` | `GameController` в `Game` | Сравнение группы, удаление/закрытие, скрытие при перемешивании |
-| `CardsSpawner.cs` | `GameController` в `Game` | Создание поля, показ на старте, перемешивание |
-| `GameVariables.cs` | `GameController` в `Game` | Текущее состояние партии |
-| `GameProperties.cs` | Статический класс | Выбранные правила и константы раскладки |
-| `GameJudge.cs` | `GameController` в `Game` | Часы, ходы, победа и поражение |
-| `Pause.cs` | `Pause` и `Continue` в `Game` | Пауза и продолжение партии |
-| `MessageController.cs` | `GameController` в `Game` | Создание сообщения о перемешивании |
-| `MessageBox.cs` | `MessageBox.prefab` | Отображение и удаление сообщения |
-| `RestartGameScene.cs` | `Restart` в `Game` | Перезапуск текущей сцены |
-| `ExitToMenu.cs` | Кнопки меню в `Game`, `ParamsSelection`, `Training` | Возврат в `MainMenu` |
-| `TrainingController.cs` | `TrainingController` в `Training` | Листание обучающих слайдов |
-| `ModeSelection.cs` | `Mode` в `ParamsSelection` | Выбор пар или троек |
-| `ParamsSelection.cs` | `Easy`, `Medium`, `Hard` в `ParamsSelection` | Состояние и запись ограничений партии |
-| `ToggleButtonCustom.cs` | `CustomToggle` в `ParamsSelection` | Анимация пользовательского переключателя |
-| `LoadSceneParamsSelection.cs` | Кнопка старта в `MainMenu` | Переход к настройке партии |
-| `LoadSceneTraining.cs` | Кнопка обучения в `MainMenu` | Переход к обучению |
-| `LoadSceneGame.cs` | Кнопка старта в `ParamsSelection` | Загрузка игровой сцены |
-| `ExitGame.cs` | Кнопка выхода в `MainMenu` | Завершение приложения |
+### `GameRules.cs`
 
-## `CameraSize.cs`
+`GameRules` — неизменяемый снимок выбранной партии:
 
-**Назначение:** сохранить композицию портретного интерфейса и игрового поля на экранах с разным соотношением сторон. Компонент установлен на `Main Camera`; камера должна иметь тег `MainCamera`, потому что код обращается к `Camera.main`.
+- `CardCount` — выбранное количество карточек;
+- `GroupSize` — 2 для пар или 3 для троек;
+- `TimeLimitSeconds` — лимит времени;
+- `MoveLimit` — число ходов;
+- `PlayableCardCount` — количество, округлённое вниз до полного числа групп.
 
-**Константы:** `TargetSizeX = 720`, `TargetSizeY = 1280` — эталонное разрешение; `HalfSize = 200` — делитель для расчёта ортографического размера.
+Конструктор отклоняет неположительные лимиты, группу меньше двух и группу больше поля. `GameRules.Default` возвращает 12 карточек, пары, 45 секунд и 10 ходов.
 
-| Метод | Когда вызывается | Что делает |
-|---|---|---|
-| `Awake()` | При создании объекта камеры | Вызывает `CameraResize()`. |
-| `CameraResize()` | Из `Awake` | Вычисляет `screenRatio = Screen.width / Screen.height` и `targetRatio = 720 / 1280`. Если экран шире эталона, вызывает `Resize()` без множителя. Если уже, вычисляет `targetRatio / screenRatio` и передаёт как `differentSize`. |
-| `Resize(float differentSize = 1.0f)` | Из `CameraResize` | Устанавливает `Camera.main.orthographicSize = 720 / 200 × differentSize`, то есть базово `3.6` с поправкой на узкий экран. |
+`GameSession` хранит текущий снимок в `Rules`. `SetRules` принимает только новый валидный объект, `ResetRules` возвращает значения по умолчанию. Метод с `[RuntimeInitializeOnLoadMethod]` сбрасывает снимок при новом запуске Play Mode.
 
-## `Card.cs`
+### `BoardLogic.cs`
 
-**Назначение:** компонент одной игровой карточки. Требует `SpriteRenderer` и `BoxCollider2D`, также использует компонент `Animation` из префаба. После миграции ввод идёт через Input System, legacy `OnMouseDown` не используется.
+`BoardLogic.BuildDeck(cardCount, groupSize, random)` создаёт массив индексов изображений: каждая группа повторяется `groupSize` раз, затем выполняется перемешивание Фишера — Йетса. В тестах можно передать `System.Random` с фиксированным seed.
 
-**Поля:** `_variables` — ссылка на состояние партии; `_spriteRenderer`, `_animation`, `_boxCollider2D` — компоненты карточки; `_frontSprite`, `_backSprite` — изображения лица и рубашки; `_cardCollector` — посредник сравнения. `Index` — публичное свойство только для чтения, номер изображения; `isBackSide` — `true`, когда показана рубашка.
+`BoardLogic.GetCardPosition(...)` вычисляет мировую позицию карточки по индексу. Последняя неполная строка центрируется.
 
-| Метод | Когда вызывается | Что делает |
-|---|---|---|
-| `Awake()` | Инициализация экземпляра префаба | Находит `GameVariables` через `FindAnyObjectByType`, получает локальные компоненты `SpriteRenderer`, `Animation`, `BoxCollider2D`. |
-| `Update()` | Каждый кадр | Если коллайдер выключен, сразу выходит. Читает `Pointer.current`; при `press.wasPressedThisFrame` переводит `pointer.position` из экранных координат в мировые через `Camera.main.ScreenToWorldPoint` и проверяет `BoxCollider2D.OverlapPoint`. При попадании и наличии свободного места в группе сбрасывает `cardsIsCompared`, отключает свой коллайдер, переворачивает карточку, добавляет себя в `openedCards`. Если группа набрана, планирует `CardCollector.CompareCards` через 1 секунду. |
-| `Settings(int index, Sprite front, Sprite back)` | Из `CardsSpawner.Spawn` сразу после `Instantiate` | Запоминает `Index`, передний спрайт и рубашку; текущий спрайт renderer становится рубашкой. |
-| `CardAnimation()` | При показе/скрытии поля, клике, закрытии и перемешивании | Инвертирует `isBackSide`. Если теперь рубашка — запускает клип `ToBack`, иначе `ToFront`. |
-| `ChangeSpriteCard()` | Только Animation Event клипов `ToFront` и `ToBack` в середине переворота | По текущему `isBackSide` подставляет `_frontSprite` или `_backSprite`. Из обычного кода напрямую не вызывается. |
-| `EnableCollider()` | Из кода и Animation Event `ToBack` | Включает `BoxCollider2D`, снова разрешая нажатия. |
-| `DisableCollider()` | Из кода | Выключает `BoxCollider2D`, блокируя повторное нажатие и проверку указателя. |
-| `SetCardCollector(CardCollector cardCollector)` | Из `CardsSpawner.Spawn` | Сохраняет ссылку на общий коллектор, которому карточка делегирует сравнение. |
+`RoundRules.AfterResolution(fieldCleared, movesRemaining)` возвращает `Won`, `Lost` или `Continue`. Очищенное поле с неотрицательным остатком ходов побеждает; ноль ходов без очищенного поля означает поражение. `RoundRules.TimeExpired` считает истёкшим время `<= 0`. `RoundRules.AcceptsFieldInput(phase)` разрешает нажатия по карточкам только в `RoundPhase.Playing`; остальные этапы, включая `Resolving` и `Shuffling`, отклоняют ввод.
 
-## `CardCollector.cs`
+## Ход партии
 
-**Назначение:** правила сравнения и общая блокировка карточек. Находится на `GameController`.
+### `GameRound.cs`
 
-**Поле:** `_variables` — найденный в `Awake` объект `GameVariables`.
+Единственный владелец изменяемого состояния партии. Висит на `GameController`; в `Awake` получает соседние `CardsSpawner`, `GameJudge`, `MessageController`, находит `Pause` и кэширует основную камеру.
 
-| Метод | Что делает |
-|---|---|
-| `Awake()` | Находит `GameVariables`. |
-| `IsCardsOpened()` | Возвращает `true`, когда `openedCards.Count == GameProperties.countOfClosedCards`. |
-| `CompareCards()` | Берёт снимок всех активных `Card`, отключает им коллайдеры. Проверяет, что `Index` всех карточек в `openedCards` одинаков. При совпадении вызывает `DeleteCards`; если в снимке было ровно `countOfClosedCards` объектов, ставит `cardsIsDeleted = true`. При несовпадении вызывает `CloseCards()`. Затем уменьшает `countOfSteps` на 1, ставит `cardsIsCompared = true` и снова включает коллайдеры объектам снимка. |
-| `CloseCards(List<Card> cardsToClose)` | Переворачивает рубашкой вверх только переданный список карточек. Используется при перемешивании для видимых карточек. Список `openedCards` здесь не очищается. |
-| `CloseCards()` | Переворачивает все карточки из `openedCards` и очищает список. Используется после неудачного сравнения. |
-| `DeleteCards()` | Для всех `openedCards` вызывает `Destroy(card.gameObject)`, удаляет ссылки из `GameVariables.cards` и очищает `openedCards`. |
-| `HideCards()` | Ставит `startTimer = false`, отключает коллайдеры всех оставшихся карточек и сдвигает их по `z` на `+1`. Вызывается из `MessageController` при перемешивании. |
-| `ShowCards()` | Включает коллайдеры карточек из `GameVariables.cards`, сдвигает их по `z` на `−1` и устанавливает `startTimer = true`. Вызывается отложенно из `MessageController`. |
+Сериализованные настройки темпа:
 
-## `CardsSpawner.cs`
+| Поле | По умолчанию | Назначение |
+|---|---:|---|
+| `_revealSeconds` | 3 | Показ поля до начала хода |
+| `_matchDelaySeconds` | 1 | Ожидание перед проверкой открытой группы |
+| `_shuffleAfterSeconds` | 28,5 | Активное игровое время до перемешивания; `<= 0` отключает его |
+| `_shuffleMoveDelaySeconds` | 1,5 | Момент перестановки после появления сообщения |
+| `_shuffleMessageSeconds` | 3 | Полная длительность сообщения и остановки таймера |
 
-**Назначение:** генерирует игровое поле из префаба, показывает его игроку до старта таймера и один раз перемешивает оставшиеся карточки. Находится на `GameController` вместе с `CardCollector`.
+Публичный `TogglePause()` запрашивает паузу или продолжение и возвращает новое состояние паузы. Приватные `RevealRoutine`, `ResolveRoutine`, `ShuffleRoutine` выполняют этапы. `Finish(bool won)` останавливает текущую корутину, обновляет представление и замораживает время. `Update` ведёт таймер, проверяет результат и порог перемешивания, затем обрабатывает одно нажатие указателя.
 
-**Сериализованные поля:** `cardPrefab` — ссылка на `Card.prefab`; `backSprite` — рубашка; `allSprites` — список передних спрайтов, индексируемый значением `Index`. **Ссылки:** `_cardCollector` берётся с того же объекта, `_variables` и `_messageController` находятся в `Awake`.
+Список `_cards` содержит только живые карточки, `_openedCards` — выбранные в текущем ходе. Наружу это состояние не передаётся.
 
-| Метод | Когда вызывается | Что делает |
-|---|---|---|
-| `Awake()` | Инициализация | Находит `GameVariables` и `MessageController`, получает `CardCollector` через `GetComponent`. |
-| `Start()` | Перед первым кадром сцены | Вызывает `Spawn`, затем приватный `ShowCards`; планирует приватный `HideCards` через `GameProperties.showCardsTime`. |
-| `Update()` | Каждый кадр до отключения компонента | Проверяет `time <= originalTime - shuffleTime`. При срабатывании отключает коллайдеры всем оставшимся карточкам, планирует `ShuffleCards` через 1,5 секунды и ставит `enabled = false`, чтобы условие не сработало повторно. |
-| `ShowCards()` | Только из `Start` | Для каждой созданной карточки отключает коллайдер и вызывает `CardAnimation`, открывая лицо на время запоминания. Это отдельный метод от публичного `CardCollector.ShowCards`. |
-| `HideCards()` | Отложенно из `Start` | Для каждой карточки переворачивает её обратно, включает коллайдер и ставит `startTimer = true`. Это отдельный метод от `CardCollector.HideCards`. |
-| `Spawn()` | Из `Start` | Получает случайные индексы, вычисляет округлённое вниз число карточек `((rows × columns) / groupSize) × groupSize`, создаёт экземпляры префаба, задаёт имя, коллектор, координаты и спрайты, добавляет каждую карточку в `GameVariables.cards`. |
-| `GetListRandomIndexes()` | Из `Spawn` | Создаёт `rows × columns / countOfClosedCards` групп; каждую группу повторяет `countOfClosedCards` раз; перемешивает индексы проходом Фишера — Йетса через `UnityEngine.Random.Range(i, count)`. Возвращает список индексов изображений. |
-| `ShuffleCards()` | Отложенно из `Update` | Показывает сообщение и убирает карточки через `MessageController.ShowMessageShuffle`, переворачивает все карточки с `isBackSide == false` через `CloseCards(List)`, выключает таймер и через 1,5 секунды планирует `Shuffle`. |
-| `Shuffle()` | Отложенно из `ShuffleCards`; приватный | Перемешивает позиции оставшихся карточек тем же алгоритмом обмена, включает им коллайдеры, очищает `openedCards` и снова запускает таймер. Состав карточек и их `Index` не меняются. |
+## Карточки и поле
 
-## `GameVariables.cs`
+### `Card.cs`
 
-**Назначение:** контейнер изменяемого состояния одной партии на объекте `GameController`.
+Компонент на `Card.prefab`. Требует `SpriteRenderer`, `BoxCollider2D` и `Animation`.
 
-**Поля:** `cards` — все живые карточки поля; `openedCards` — карточки, ожидающие сравнения; `time` — остаток времени; `countOfSteps` — остаток ходов; `cardsIsDeleted` — последнее сравнение удалило карточки и поле очищено; `cardsIsCompared` — сравнение завершено; `startTimer` — разрешён ли отсчёт времени.
+`Initialize(index, front, back)` выдаёт карточке индекс и спрайты и ставит её рубашкой вверх. `Flip(showFront)` меняет логический признак до старта анимации и возвращает длительность клипа `ToFront` или `ToBack`. `CompleteFlip(showFront)` фиксирует конечное состояние и спрайт после ожидания. `Contains(worldPosition)` проверяет попадание в коллайдер.
 
-**`Awake()`:** создаёт новые списки, копирует `GameProperties.originalTime` и `originalCountOfSteps`, сбрасывает три булевых флага в `false`. При новом запуске сцены создаётся новый экземпляр, поэтому состояние партии не переносится между перезапусками.
+`ChangeSpriteCard` вызывается Animation Event в середине клипа и только обновляет спрайт по уже установленному состоянию. События `EnableCollider` в клипе `ToBack` больше нет.
 
-## `GameProperties.cs`
+### `CardsSpawner.cs`
 
-**Назначение:** статическая конфигурация. Не наследует `MonoBehaviour`, на объект не вешается.
+Компонент на `GameController`, хранит `Card.prefab`, рубашку, список спрайтов и параметры сетки: `columns = 4`, `leftX = −1.5`, `topY = 2.5`, `stepX = 1`, `stepY = −1.5`.
 
-- Константы раскладки: `positionX`, `offsetX`, `positionY`, `offsetY`.
-- Изменяемые настройки: `countColumns = 4`, `countRows = 3`, `countOfClosedCards = 2`, `originalCountOfSteps = 10`, `originalTime = 45.0f`.
-- Константы времени: `showCardsTime = 3.0f`, `shuffleTime = 28.5f`.
+`CreateBoard(rules, cards, parent)` проверяет достаточность спрайтов, строит колоду, создаёт карточки-дочерние объекты `GameController` и добавляет их в переданный список. Метод не запускает таймеры и не переворачивает карточки.
 
-Методов нет. Значения читают `ModeSelection`, `ParamsSelection`, `GameVariables`, `CardsSpawner`, `Card` и `GameJudge`.
+`ShufflePositions(cards)` перемешивает позиции только переданных оставшихся карточек. Состав поля и индексы карточек не меняются.
 
-## `GameJudge.cs`
+## Интерфейс партии
 
-**Назначение:** часы, отображение лимитов и определение окончания партии. Находится на `GameController`.
+### `GameJudge.cs`
 
-**Сериализованные поля:** `_endMenu` — итоговое меню; `_pauseButton` — кнопка паузы, которую нужно заблокировать; `_imageVictoryOrDefeat` — `Image` результата; `_victory`, `_defeat` — спрайты; `_modes`, `_steps`, `_time` — объекты с `TMP_Text` для трёх показателей. **Ссылки:** `_variables` и `_pause` находятся в `Awake`.
+Пассивное представление HUD и результата. Сериализованные объекты: `_endMenu`, `_imageVictoryOrDefeat`, спрайты `_victory` и `_defeat`, объекты текста `_modes`, `_steps`, `_time`.
 
-| Метод | Когда вызывается | Что делает |
-|---|---|---|
-| `Awake()` | Инициализация | Находит `GameVariables` и один из компонентов `Pause`. |
-| `Start()` | Перед первым кадром | Печатает число карточек в группе, для ходов и времени временно ставит `X`. |
-| `Update()` | Каждый кадр | Каждый кадр выводит `countOfSteps`. Если `startTimer`, вычитает `Time.deltaTime` из `time` и выводит остаток как `m:ss`. Затем вызывает `CheckVictoryOrDefeat`. |
-| `CheckVictoryOrDefeat()` | Из `Update`; публичный, можно вызвать вручную | При `time <= 0` показывает поражение. При очищенном поле, неотрицательном числе ходов и завершённом сравнении показывает победу. Иначе при оставшихся карточках, нуле или отрицательном запасе ходов и завершённом сравнении показывает поражение по ходам. |
-| `ShowEndMenu(Sprite _VictoryOrDefeat)` | Из `CheckVictoryOrDefeat` | Только если `_endMenu` ещё выключен: отключает `Button` паузы, вызывает `_pause.PauseGame()` для остановки времени и карточек, назначает картинку результата и включает итоговое меню. Повторные вызовы ничего не меняют. |
+В `Awake` один раз получает компоненты `TMP_Text` и `Image`. `Initialize` задаёт стартовые значения, `SetMoves` меняет ходы, `SetTime` перерисовывает строку только при смене секунды. `ShowResult(won)` выбирает картинку и открывает итоговое меню. Собственного `Update` и правил победы здесь нет.
 
-## `Pause.cs`
+### `Pause.cs`
 
-**Назначение:** ручное управление паузой. В `Game` компонент присутствует на объектах `Pause` и `Continue`, поэтому у каждого экземпляра свои `_active` и `_cards`.
+Один компонент на кнопке паузы. Ссылки: `_gameMenu`, спрайты `_pause` и `_play`. В `Awake` находит `GameRound`, родительские `Image` и `Button`.
 
-**Сериализованные поля:** `_gameMenu` — панель паузы; `_pause`, `_play` — спрайты иконки кнопки. `_cards` — временный список, заполняется при поиске карточек.
+`ShowAndHide` переключает паузу и обновляет меню с иконкой. `HideMenu` вызывает продолжение, только если партия находится на паузе. `HandleGameEnded` скрывает меню и отключает кнопку. Компонент не хранит этап и не прикасается к карточкам.
 
-| Метод | Что делает |
-|---|---|
-| `ShowAndHide()` | Если `_active` истинно, вызывает `HideMenu`, иначе `ShowMenu`. Назначен обработчиком кнопки в сцене. |
-| `ShowMenu()` | Инвертирует `_active` (при обычном старте становится `true`), включает `_gameMenu`, вызывает `PauseGame`, устанавливает спрайт `_play` на `Image` родительского объекта. |
-| `HideMenu()` | Заново собирает активные карточки в `_cards`, инвертирует `_active`, выключает меню, сдвигает карточки на `z − 1`, включает коллайдеры, меняет иконку на `_pause`, ставит `Time.timeScale = 1.0f` и очищает временный список. |
-| `PauseGame()` | Собирает активные карточки, сдвигает их на `z + 1`, отключает коллайдеры, устанавливает `Time.timeScale = 0.0f` и очищает список. Вызывается также из `ShowMenu` и `GameJudge.ShowEndMenu`. |
+### `MessageController.cs` и `MessageBox.cs`
 
-## `MessageController.cs`
+`MessageController` хранит префаб сообщения, спрайт текста и Canvas. `ShowShuffle()` создаёт экземпляр под Canvas и возвращает компонент `MessageBox`; длительностью показа управляет `GameRound`.
 
-**Назначение:** показать плашку о перемешивании и согласовать её с состоянием карточек.
+`MessageBox.Show(sprite)` ставит `anchoredPosition` в ноль относительно центра родительской Canvas, переносит сообщение последним дочерним объектом и назначает картинку. Мировая позиция здесь не используется: для Overlay Canvas она соответствует левому нижнему углу экрана. `Hide()` уничтожает объект. Внутри сообщения нет `Invoke` и собственного таймера.
 
-**Сериализованные поля:** `_messageBoxPrefab`, `_textImage` (используется `ShuffleTI`), `_canvas`. **Ссылки:** `_variables` находится в `Awake`, но после этого не используется; `_cardCollector` используется для скрытия и возврата карточек.
+## Настройка и навигация
 
-**Методы:** `Awake()` находит `GameVariables` и `CardCollector`; `ShowMessageShuffle()` вызывает `CardCollector.HideCards`, создаёт экземпляр `MessageBox` под Canvas без изменения масштаба, передаёт ему картинку, планирует `HideMessage` через 3 секунды и `CardCollector.ShowCards` через 3 секунды.
+### `SetupController.cs`
 
-## `MessageBox.cs`
+Единственный компонент экрана настройки, находится на объекте `Mode`. Сериализованные поля: ссылки на `TwoCards`, `ThreeCards`, `Switcher`, три строки `OptionRow` и `SceneNavigator`.
 
-**Назначение:** одно временное сообщение, создаваемое из `MessageBox.prefab`.
+Каждая `OptionRow` содержит ссылки на переключатели карточек, времени и ходов и целые значения `cardCount`, `timeSeconds`, `moveCount`. Подписи TMP находятся среди дочерних объектов переключателей и используются только для вывода.
 
-**Поле:** `_textImage` — дочерний `Image` объекта `TextImage`.
+В `Awake` контроллер сам подписывается на `onValueChanged` всех переключателей связями из кода; сериализованные `OnValueChanged` для них в сцене не нужны. При смене размера группы `RefreshCardLabels` показывает фактическое количество полных групп. Без пользовательского режима выбор строки применяет весь пресет, с ним выборы независимы. `StartGame` собирает выбранные значения, создаёт `GameRules`, сохраняет его в `GameSession` и просит навигатор открыть `Game`.
 
-- `Awake()` ищет дочерний объект `TextImage` и получает его `Image`.
-- `ShowMessage(Sprite textImage)` ставит позицию в ноль, перемещает объект на индекс слоя 3 среди соседей Canvas и назначает спрайт.
-- `HideMessage()` уничтожает весь объект сообщения. Вызывается через `Invoke` из `MessageController`.
+### `SceneNavigator.cs`
 
-## Навигация и завершение работы
+Один компонент в каждой сцене. Методы `OpenParamsSelection`, `OpenTraining`, `OpenGame`, `OpenMainMenu`, `RestartGame`, `Quit` назначаются кнопкам. Все переходы проходят через приватный `Load`, который сначала возвращает `Time.timeScale = 1`.
 
-Эти небольшие скрипты назначены обработчиками `OnClick` кнопок.
+### `TrainingController.cs`
 
-| Скрипт и метод | Поведение |
-|---|---|
-| `LoadSceneParamsSelection.Load()` | `SceneManager.LoadScene("ParamsSelection")`. |
-| `LoadSceneTraining.Load()` | `SceneManager.LoadScene("Training")`. |
-| `LoadSceneGame.Load()` | `SceneManager.LoadScene("Game")`. |
-| `ExitToMenu.ToMenu()` | Если `Time.timeScale < 1`, возвращает `1.0f`, затем загружает сцену по имени `"MainMenu"`. Сбрасывать время важно после паузы или конца партии. |
-| `RestartGameScene.Restart()` | Если время остановлено, возвращает `Time.timeScale = 1.0f`, затем перезагружает активную сцену по `SceneManager.GetActiveScene().buildIndex`. |
-| `ExitGame.GameExit()` | Вызывает `Application.Quit()`. В редакторе Unity эта кнопка не останавливает режим Play. |
+Ссылки: объекты изображения и текста, списки спрайтов и строк. `Start` показывает первый шаг. `Back` и `Next` листают списки по кругу; счётчик изображений и текстов должен совпадать. Ширина изображения вычисляется из высоты блока и пропорций выбранного спрайта.
 
-## `ModeSelection.cs`
+### `CameraSize.cs`
 
-**Назначение:** записать в настройки размер сравниваемой группы. Компонент расположен на объекте `Mode`.
+В `Awake` и при каждом изменении `Screen.width`/`Screen.height` сравнивает соотношение сторон с эталоном `720 × 1280` и увеличивает ортографический размер собственной камеры на более узких экранах. Реактивный пересчёт нужен при активации Device Simulator уже во время Play Mode и при переключении устройства на ходу. Не требует настройки в Inspector.
 
-**Сериализованные поля:** `_twoCards`, `_threeCards` — объекты переключателей. В `Awake` у каждого ищется дочерний объект с точным именем `Text (TMP)`, из него берётся `TMP_Text`, а с корневого объекта — `Toggle`.
+## Тесты
 
-- `Awake()` получает тексты и переключатели.
-- `Start()` вызывает `SetGameProperties`, чтобы применить стартовый выбор.
-- `SetGameProperties()`: если включён `_twoCardsToggle`, парсит его подпись в `GameProperties.countOfClosedCards`; иначе если включён `_threeCardsToggle`, парсит подпись тройки. Значение должно быть целым числом 2 или 3.
+`Assets/Tests/EditMode/GameRulesTests.cs` проверяет значения по умолчанию, округление количества карточек, валидацию и сброс `GameSession`.
 
-## `ParamsSelection.cs`
-
-**Назначение:** управление активными ограничениями сложности. В сцене `ParamsSelection` три таких компонента — на `Easy`, `Medium`, `Hard`.
-
-**Сериализованные ссылки:** `_customSwitcher` — общий пользовательский переключатель; `_countCards`, `_time`, `_countSteps` — объекты трёх ограничений. Из их дочерних `Text (TMP)` читаются значения. В `Awake` также получаются четыре `Toggle`. Приватные `_countCardsIsOn`, `_timeIsOn`, `_countStepsIsOn` запоминают предыдущие состояния.
-
-| Метод | Что делает |
-|---|---|
-| `Awake()` | Находит `Toggle` и тексты ограничений. |
-| `Start()` | Копирует начальные состояния трёх переключателей в приватные поля и вызывает `SetGameProperties`. |
-| `SetBaseDifficulty()` | Включает все три ограничения и синхронно устанавливает запомненные флаги в `true`. Вызывается из `ToggleButtonCustom` при выключении пользовательского режима. |
-| `SelectDifficulty()` | Работает только когда пользовательский переключатель выключен. Если ранее выключенное ограничение включили, возвращает все три в `true`; иначе запоминает текущую комбинацию в приватных полях. |
-| `SetGameProperties()` | Для каждого включённого ограничения обновляет настройки: `countRows = int.Parse(текст карточек) / countColumns`; `originalTime` парсит `m:ss` через `TimeSpan.ParseExact`; `originalCountOfSteps = int.Parse(текст ходов)`. Выключенные ограничения не меняют соответствующие статические поля. |
-
-Методы `SelectDifficulty` и `SetGameProperties` многократно назначены в событиях кнопок и переключателей сцены. Поэтому значения должны оставаться целыми числами, а время — в формате `минуты:секунды`; иначе `Parse` выбросит исключение.
-
-## `ToggleButtonCustom.cs`
-
-**Назначение:** визуальное поведение пользовательского переключателя `CustomToggle`.
-
-**Поля:** `_baseParamSelection` — компонент, которому делегируется сброс к базовой сложности; `_switcher` — объект с `Toggle` и `Animation`; `_onSprite`, `_offSprite` — картинки фона; `_cutomToggleImage` — `Image` этого объекта.
-
-- `Awake()` получает `Image`, `Toggle` и `Animation`.
-- `OnValueChanged()` вызывается событием переключателя. При включении играет `SwitchOn` и через 0,3 секунды планирует `ChangeSprite`. При выключении играет `SwitchOff`, планирует `ChangeSprite` и сразу вызывает `_baseParamSelection.SetBaseDifficulty()`.
-- `ChangeSprite()` по текущему `_switcherToggle.isOn` ставит `_onSprite` или `_offSprite`.
-
-## `TrainingController.cs`
-
-**Назначение:** пошаговая инструкция в сцене `Training`.
-
-**Сериализованные поля:** `_stepImage`, `_stepText` — объекты отображения; `_stepsSpites` — список спрайтов изображений (написание имени сохранено как в коде); `_stepsTexts` — список строк. Индексы двух списков должны соответствовать друг другу.
-
-| Метод | Что делает |
-|---|---|
-| `Awake()` | Получает `RectTransform` и `Image` у `_stepImage`, `TMP_Text` у `_stepText`. |
-| `Start()` | Вызывает `SetStepData` для элемента с индексом 0. |
-| `Back()` | Уменьшает `_stepIndex`; с нулевого индекса переходит на последний. Затем обновляет изображение и текст. Назначен кнопкой «Назад». |
-| `Next()` | Увеличивает `_stepIndex`; с последнего переходит на нулевой. Затем обновляет изображение и текст. Назначен кнопкой «Далее». |
-| `SetStepData(Sprite sprite, string text)` | Вычисляет ширину как `высота RectTransform × ширина спрайта / высота спрайта`, задаёт горизонтальный размер через `SetSizeWithCurrentAnchors`, меняет спрайт и текст. |
+`BoardLogicTests.cs` проверяет полноту групп в колоде, старые координаты полной сетки, центрирование неполной строки, приоритет победы на последнем ходе, истечение времени и то, что нажатия принимаются только в `Playing`. Это быстрые тесты чистой логики; анимации, реальный указатель и пауза проверяются вручную.

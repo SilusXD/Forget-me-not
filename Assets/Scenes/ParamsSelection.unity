@@ -339,9 +339,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1344323868}
-        m_TargetAssemblyTypeName: ExitToMenu, Assembly-CSharp
-        m_MethodName: ToMenu
+      - m_Target: {fileID: 1950129061}
+        m_TargetAssemblyTypeName: SceneNavigator, Assembly-CSharp
+        m_MethodName: OpenMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -830,19 +830,7 @@ MonoBehaviour:
   m_Group: {fileID: 2093841874}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1546042921}
-        m_TargetAssemblyTypeName: ModeSelection, Assembly-CSharp
-        m_MethodName: SetGameProperties
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!1 &298230401
 GameObject:
@@ -856,7 +844,6 @@ GameObject:
   - component: {fileID: 298230405}
   - component: {fileID: 298230404}
   - component: {fileID: 298230403}
-  - component: {fileID: 298230406}
   m_Layer: 5
   m_Name: Medium
   m_TagString: Untagged
@@ -951,22 +938,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 298230401}
   m_CullTransparentMesh: 1
---- !u!114 &298230406
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 298230401}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b7d5548a1b4fea4d9b6ddf9a70cc337, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _customSwitcher: {fileID: 630589582}
-  _countCards: {fileID: 1589933867}
-  _time: {fileID: 379653705}
-  _countSteps: {fileID: 354321253}
 --- !u!1 &354321253
 GameObject:
   m_ObjectHideFlags: 0
@@ -1091,31 +1062,7 @@ MonoBehaviour:
   m_Group: {fileID: 443099657}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 298230406}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SelectDifficulty
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 298230406}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SetGameProperties
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!1 &379653705
 GameObject:
@@ -1241,31 +1188,7 @@ MonoBehaviour:
   m_Group: {fileID: 931739719}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 298230406}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SelectDifficulty
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 298230406}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SetGameProperties
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!1 &394368232
 GameObject:
@@ -1278,7 +1201,6 @@ GameObject:
   - component: {fileID: 394368233}
   - component: {fileID: 394368235}
   - component: {fileID: 394368234}
-  - component: {fileID: 394368236}
   m_Layer: 5
   m_Name: CustomToggle
   m_TagString: Untagged
@@ -1344,22 +1266,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 394368232}
   m_CullTransparentMesh: 1
---- !u!114 &394368236
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 394368232}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9249b76de72558e45947e725404c0679, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _baseParamSelection: {fileID: 2088002288}
-  _switcher: {fileID: 630589582}
-  _onSprite: {fileID: -6403202631406259602, guid: 875d79909cbd1d548961d60c8db79487, type: 3}
-  _offSprite: {fileID: 4250920397928436641, guid: 875d79909cbd1d548961d60c8db79487, type: 3}
 --- !u!1 &443099656
 GameObject:
   m_ObjectHideFlags: 0
@@ -1744,19 +1650,7 @@ MonoBehaviour:
   m_Group: {fileID: 2093841874}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1546042921}
-        m_TargetAssemblyTypeName: ModeSelection, Assembly-CSharp
-        m_MethodName: SetGameProperties
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 1
 --- !u!1 &536124604
 GameObject:
@@ -1882,31 +1776,7 @@ MonoBehaviour:
   m_Group: {fileID: 931739719}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2088002288}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SelectDifficulty
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2088002288}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SetGameProperties
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 1
 --- !u!1 &618471788
 GameObject:
@@ -2129,19 +1999,7 @@ MonoBehaviour:
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 394368236}
-        m_TargetAssemblyTypeName: ToggleButtonCustom, Assembly-CSharp
-        m_MethodName: OnValueChanged
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!111 &630589585
 Animation:
@@ -2211,7 +2069,6 @@ GameObject:
   - component: {fileID: 631421722}
   - component: {fileID: 631421721}
   - component: {fileID: 631421720}
-  - component: {fileID: 631421723}
   m_Layer: 5
   m_Name: Hard
   m_TagString: Untagged
@@ -2306,22 +2163,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 631421718}
   m_CullTransparentMesh: 1
---- !u!114 &631421723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 631421718}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b7d5548a1b4fea4d9b6ddf9a70cc337, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _customSwitcher: {fileID: 630589582}
-  _countCards: {fileID: 1877225931}
-  _time: {fileID: 1914868792}
-  _countSteps: {fileID: 1782855386}
 --- !u!1 &654700692
 GameObject:
   m_ObjectHideFlags: 0
@@ -3607,7 +3448,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1344323867}
-  - component: {fileID: 1344323868}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -3634,18 +3474,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1344323868
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1344323866}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf75b0f0b423d874da30a245fed9f805, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1350606141
 GameObject:
   m_ObjectHideFlags: 0
@@ -3924,31 +3752,7 @@ MonoBehaviour:
   m_Group: {fileID: 930256140}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2088002288}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SelectDifficulty
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2088002288}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SetGameProperties
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 1
 --- !u!1 &1476728555
 GameObject:
@@ -4356,6 +4160,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _twoCards: {fileID: 531653637}
   _threeCards: {fileID: 297576097}
+  _switcher: {fileID: 630589582}
+  _easy:
+    cardsToggle: {fileID: 1476530624}
+    timeToggle: {fileID: 536124604}
+    movesToggle: {fileID: 1738764466}
+    cardCount: 12
+    timeSeconds: 45
+    moveCount: 10
+  _medium:
+    cardsToggle: {fileID: 1589933867}
+    timeToggle: {fileID: 379653705}
+    movesToggle: {fileID: 354321253}
+    cardCount: 16
+    timeSeconds: 60
+    moveCount: 15
+  _hard:
+    cardsToggle: {fileID: 1877225931}
+    timeToggle: {fileID: 1914868792}
+    movesToggle: {fileID: 1782855386}
+    cardCount: 20
+    timeSeconds: 90
+    moveCount: 20
+  _onSprite: {fileID: -6403202631406259602, guid: 875d79909cbd1d548961d60c8db79487, type: 3}
+  _offSprite: {fileID: 4250920397928436641, guid: 875d79909cbd1d548961d60c8db79487, type: 3}
+  _navigator: {fileID: 1950129061}
 --- !u!1 &1550117004
 GameObject:
   m_ObjectHideFlags: 0
@@ -4440,9 +4269,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1950129061}
-        m_TargetAssemblyTypeName: LoadSceneGame, Assembly-CSharp
-        m_MethodName: Load
+      - m_Target: {fileID: 1546042921}
+        m_TargetAssemblyTypeName: SetupController, Assembly-CSharp
+        m_MethodName: StartGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4689,31 +4518,7 @@ MonoBehaviour:
   m_Group: {fileID: 930256140}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 298230406}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SelectDifficulty
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 298230406}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SetGameProperties
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!1 &1647374868
 GameObject:
@@ -5050,31 +4855,7 @@ MonoBehaviour:
   m_Group: {fileID: 443099657}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2088002288}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SelectDifficulty
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2088002288}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SetGameProperties
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 1
 --- !u!1 &1782855386
 GameObject:
@@ -5200,31 +4981,7 @@ MonoBehaviour:
   m_Group: {fileID: 443099657}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 631421723}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SelectDifficulty
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 631421723}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SetGameProperties
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!1 &1809241932
 GameObject:
@@ -5636,31 +5393,7 @@ MonoBehaviour:
   m_Group: {fileID: 930256140}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 631421723}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SelectDifficulty
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 631421723}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SetGameProperties
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!1 &1914868792
 GameObject:
@@ -5786,31 +5519,7 @@ MonoBehaviour:
   m_Group: {fileID: 931739719}
   onValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 631421723}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SelectDifficulty
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 631421723}
-        m_TargetAssemblyTypeName: ParamsSelection, Assembly-CSharp
-        m_MethodName: SetGameProperties
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_IsOn: 0
 --- !u!1 &1945852534
 GameObject:
@@ -5993,7 +5702,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1950129059}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 067a414d0f3c44c4794c07d06320c1b0, type: 3}
+  m_Script: {fileID: 11500000, guid: 4182e3011703cfd4c81b4392e6b793b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &2037358646
@@ -6249,7 +5958,6 @@ GameObject:
   - component: {fileID: 2088002287}
   - component: {fileID: 2088002286}
   - component: {fileID: 2088002285}
-  - component: {fileID: 2088002288}
   m_Layer: 5
   m_Name: Easy
   m_TagString: Untagged
@@ -6344,22 +6052,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2088002283}
   m_CullTransparentMesh: 1
---- !u!114 &2088002288
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2088002283}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b7d5548a1b4fea4d9b6ddf9a70cc337, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _customSwitcher: {fileID: 630589582}
-  _countCards: {fileID: 1476530624}
-  _time: {fileID: 536124604}
-  _countSteps: {fileID: 1738764466}
 --- !u!1 &2093841873
 GameObject:
   m_ObjectHideFlags: 0

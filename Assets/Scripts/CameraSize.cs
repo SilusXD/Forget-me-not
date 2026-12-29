@@ -6,30 +6,34 @@ public class CameraSize : MonoBehaviour
     private const float TargetSizeY = 1280.0f;
     private const float HalfSize = 200.0f;
 
+    private Camera _camera;
+    private int _lastScreenWidth;
+    private int _lastScreenHeight;
+
     private void Awake()
     {
-        CameraResize();
+        _camera = GetComponent<Camera>();
+        ApplyScreenSize();
     }
 
-    private void CameraResize()
+    private void Update()
     {
-        float screenRatio = (float)Screen.width / (float)Screen.height;
+        if (Screen.width != _lastScreenWidth || Screen.height != _lastScreenHeight)
+            ApplyScreenSize();
+    }
+
+    private void ApplyScreenSize()
+    {
+        _lastScreenWidth = Screen.width;
+        _lastScreenHeight = Screen.height;
+
+        if (_camera == null || Screen.width <= 0 || Screen.height <= 0)
+            return;
+
+        float screenRatio = (float)Screen.width / Screen.height;
         float targetRatio = TargetSizeX / TargetSizeY;
+        float differentSize = screenRatio >= targetRatio ? 1.0f : targetRatio / screenRatio;
 
-        if (screenRatio >= targetRatio)
-        {
-            Resize();
-        }
-        else
-        {
-            float differentSize = targetRatio / screenRatio;
-            Resize(differentSize);
-        }
-
-    }
-
-    private void Resize(float differentSize = 1.0f)
-    {
-        Camera.main.orthographicSize = TargetSizeX / HalfSize * differentSize;
+        _camera.orthographicSize = TargetSizeX / HalfSize * differentSize;
     }
 }

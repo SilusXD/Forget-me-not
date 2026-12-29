@@ -1,70 +1,53 @@
 using UnityEngine;
-using System.Collections.Generic;
 using UnityEngine.UI;
-using System.Linq;
 
-public class Pause : MonoBehaviour
+public sealed class Pause : MonoBehaviour
 {
-    private bool _active = false;
-    private List<Card> _cards;
-
     [SerializeField] private GameObject _gameMenu;
     [SerializeField] private Sprite _pause;
     [SerializeField] private Sprite _play;
 
-    public void ShowAndHide()
+    private GameRound _round;
+    private Image _icon;
+    private Button _button;
+
+    private void Awake()
     {
-        if(_active)
-        {
-            HideMenu();
-        }
-        else
-        {
-            ShowMenu();
-        }
+        _round = FindAnyObjectByType<GameRound>();
+        _icon = GetComponentInParent<Image>();
+        _button = GetComponentInParent<Button>();
+        _gameMenu.SetActive(false);
     }
 
-    public void ShowMenu()
+    public void ShowAndHide()
     {
-        _active = !_active;
-        _gameMenu.SetActive(_active);
+        if (_round == null)
+            return;
 
-        PauseGame();
-
-        GetComponentInParent<Image>().sprite = _play;
+        _round.TogglePause();
+        RefreshVisuals();
     }
 
     public void HideMenu()
     {
-        _cards = FindObjectsByType<Card>().ToList();
+        if (_round != null && _round.IsPaused)
+            _round.TogglePause();
 
-        _active = !_active;
-        _gameMenu.SetActive(_active);
-
-        foreach (Card card in _cards)
-        {
-            card.transform.position = new Vector3(card.transform.position.x, card.transform.position.y, card.transform.position.z - 1);
-            card.EnableCollider();
-        }
-
-        GetComponentInParent<Image>().sprite = _pause;
-
-        Time.timeScale = 1.0f;
-        _cards.Clear();
+        RefreshVisuals();
     }
 
-    public void PauseGame()
+    public void HandleGameEnded()
     {
-        _cards = FindObjectsByType<Card>().ToList();
+        _gameMenu.SetActive(false);
+        if (_button != null)
+            _button.enabled = false;
+    }
 
-        foreach (Card card in _cards)
-        {
-            card.transform.position = new Vector3(card.transform.position.x, card.transform.position.y, card.transform.position.z + 1);
-            card.DisableCollider();
-        }
-
-        Time.timeScale = 0.0f;
-
-        _cards.Clear();
+    private void RefreshVisuals()
+    {
+        bool paused = _round != null && _round.IsPaused;
+        _gameMenu.SetActive(paused);
+        if (_icon != null)
+            _icon.sprite = paused ? _play : _pause;
     }
 }
