@@ -8,6 +8,8 @@ public sealed class SceneNavigator : MonoBehaviour
     private const string TrainingScene = "Training";
     private const string GameScene = "Game";
 
+    public int QuitRequestCount { get; private set; }
+
     public void OpenParamsSelection()
     {
         Load(ParamsSelectionScene);
@@ -35,6 +37,7 @@ public sealed class SceneNavigator : MonoBehaviour
 
     public void Quit()
     {
+        QuitRequestCount++;
         Application.Quit();
     }
 

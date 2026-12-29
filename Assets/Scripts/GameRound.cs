@@ -30,6 +30,7 @@ public sealed class GameRound : MonoBehaviour
     private bool _shuffleDone;
 
     public bool IsPaused => _phase == RoundPhase.Paused;
+    public RoundPhase Phase => _phase;
 
     private void Awake()
     {
@@ -117,11 +118,9 @@ public sealed class GameRound : MonoBehaviour
         if (!RoundRules.AcceptsFieldInput(_phase))
             return;
 
-        Pointer pointer = Pointer.current;
-        if (pointer == null || !pointer.press.wasPressedThisFrame || _worldCamera == null)
+        if (_worldCamera == null || !TryReadPress(out Vector2 screenPosition))
             return;
 
-        Vector2 screenPosition = pointer.position.ReadValue();
         Vector2 worldPosition = _worldCamera.ScreenToWorldPoint(screenPosition);
 
         for (int i = _cards.Count - 1; i >= 0; i--)
@@ -136,6 +135,36 @@ public sealed class GameRound : MonoBehaviour
                 return;
             }
         }
+    }
+
+    private static bool TryReadPress(out Vector2 screenPosition)
+    {
+        // UI Toolkit не отменяет события Input System, но Pointer.current может
+        // переключиться на другое устройство. Поэтому явно проверяем активные
+        // указатели мыши и касания, не обрабатывая одно нажатие дважды.
+        Pointer pointer = Pointer.current;
+        if (pointer != null && pointer.press.wasPressedThisFrame)
+        {
+            screenPosition = pointer.position.ReadValue();
+            return true;
+        }
+
+        Mouse mouse = Mouse.current;
+        if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+        {
+            screenPosition = mouse.position.ReadValue();
+            return true;
+        }
+
+        Touchscreen touchscreen = Touchscreen.current;
+        if (touchscreen != null && touchscreen.primaryTouch.press.wasPressedThisFrame)
+        {
+            screenPosition = touchscreen.primaryTouch.position.ReadValue();
+            return true;
+        }
+
+        screenPosition = default;
+        return false;
     }
 
     private void OpenCard(Card card)

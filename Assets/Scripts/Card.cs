@@ -54,7 +54,16 @@ public sealed class Card : MonoBehaviour
 
     public bool Contains(Vector2 worldPosition)
     {
-        return _boxCollider.OverlapPoint(worldPosition);
+        if (_boxCollider.OverlapPoint(worldPosition))
+            return true;
+
+        // Видимый спрайт — резервная область попадания на случай, если коллайдер
+        // в конкретной платформенной сборке не совпадает с отрисованной карточкой.
+        Bounds bounds = _spriteRenderer.bounds;
+        return worldPosition.x >= bounds.min.x &&
+               worldPosition.x <= bounds.max.x &&
+               worldPosition.y >= bounds.min.y &&
+               worldPosition.y <= bounds.max.y;
     }
 
     // Вызывается Animation Event из клипов ToFront и ToBack.

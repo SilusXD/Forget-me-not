@@ -10,6 +10,7 @@ public abstract class ToolkitController : MonoBehaviour
     private static Sprite _floralBackground;
 
     protected VisualElement Root { get; private set; }
+    public VisualElement RootElement => Root;
 
     protected virtual void Awake()
     {

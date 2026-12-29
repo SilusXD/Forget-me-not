@@ -139,7 +139,17 @@
 
 ## Автоматические проверки
 
-`Assets/Tests/EditMode` содержит 28 быстрых проверок правил, колоды, раскладки, результата, таймера и допустимости ввода по этапам. Запуск из Unity Test Runner или:
+`Assets/Tests/EditMode` содержит 42 быстрые проверки правил, колоды, раскладки, результата, таймера, допустимости ввода, модели настроек и каталога локализаций.
+
+`Assets/Tests/PlayMode` содержит пять интеграционных сценариев. Они запускают настоящие сцены и проверяют:
+
+- активацию каждой кнопки MainMenu, ParamsSelection, Training, паузы и итоговых экранов;
+- переключение языка, пресетов, пар/троек и «Конструктора»;
+- паузу, продолжение, рестарт и выход;
+- победу: настоящие нажатия Input System по всем 12 карточкам, шесть собранных пар, экран Victory и рестарт;
+- поражение: десять несовпадений, обнуление ходов, экран Defeat и выход в меню.
+
+EditMode из Unity Test Runner или командной строки:
 
 ```powershell
 $unity = 'C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe'
@@ -149,4 +159,13 @@ $unity = 'C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe'
   -logFile "$PWD\test-editmode.log"
 ```
 
-Автотесты не заменяют UI-прогон: анимации, Canvas, Device Simulator, кликабельность и `Time.timeScale` проверяются в Play Mode. При добавлении бага сначала желательно зафиксировать его минимальным тестом, затем включить сценарий в этот чек-лист.
+PlayMode (нужен графический экран или виртуальный дисплей, запуск без `-nographics`):
+
+```powershell
+& $unity -batchmode -projectPath . `
+  -runTests -testPlatform PlayMode `
+  -testResults "$PWD\TestResults\playmode.xml" `
+  -logFile "$PWD\test-playmode.log"
+```
+
+В PlayMode-тестах для победы и поражения используется виртуальная мышь Input System, а для кнопок — штатное событие активации UI Toolkit. Автотесты не заменяют визуальный прогон: анимации, слои, Device Simulator и читаемость проверяются по таблицам выше.
