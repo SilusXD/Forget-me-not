@@ -22,6 +22,7 @@ public sealed class GameJudge : ToolkitController
     private bool _hasRound;
     private bool _resultShown;
     private bool _won;
+    private GameRound _round;
     private int _lastScreenWidth = -1;
     private int _lastScreenHeight = -1;
 
@@ -38,6 +39,9 @@ public sealed class GameJudge : ToolkitController
         _endMenu = Find<VisualElement>("end-menu");
         _restart = Find<Button>("end-restart-button");
         _exitToMenu = Find<Button>("end-menu-button");
+        _round = GetComponent<GameRound>();
+        VisualElement gameRoot = Find<VisualElement>("game-ui");
+        gameRoot.RegisterCallback<PointerDownEvent>(OnGamePointerDown, TrickleDown.TrickleDown);
 
         SceneNavigator navigator = GetComponent<SceneNavigator>();
         _restart.clicked += navigator.RestartGame;
@@ -45,6 +49,20 @@ public sealed class GameJudge : ToolkitController
 
         ApplyResponsiveHud();
         Render();
+    }
+
+    private void OnGamePointerDown(PointerDownEvent evt)
+    {
+        if (evt.button != 0 || _round == null)
+            return;
+
+        VisualElement panelRoot = Root.panel?.visualTree;
+        if (panelRoot == null || panelRoot.layout.width <= 0f || panelRoot.layout.height <= 0f)
+            return;
+
+        float screenX = evt.position.x * Screen.width / panelRoot.layout.width;
+        float screenY = Screen.height - evt.position.y * Screen.height / panelRoot.layout.height;
+        _round.HandleScreenPosition(new Vector2(screenX, screenY));
     }
 
     private void Update()

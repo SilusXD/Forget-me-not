@@ -28,6 +28,7 @@ public sealed class GameRound : MonoBehaviour
     private float _activeElapsed;
     private int _movesRemaining;
     private bool _shuffleDone;
+    private int _lastPointerFrame = -1;
 
     public bool IsPaused => _phase == RoundPhase.Paused;
     public RoundPhase Phase => _phase;
@@ -115,11 +116,20 @@ public sealed class GameRound : MonoBehaviour
 
     private void HandlePointer()
     {
-        if (!RoundRules.AcceptsFieldInput(_phase))
+        if (!TryReadPress(out Vector2 screenPosition))
             return;
 
-        if (_worldCamera == null || !TryReadPress(out Vector2 screenPosition))
+        HandleScreenPosition(screenPosition);
+    }
+
+    public void HandleScreenPosition(Vector2 screenPosition)
+    {
+        if (!RoundRules.AcceptsFieldInput(_phase) || _worldCamera == null)
             return;
+
+        if (_lastPointerFrame == Time.frameCount)
+            return;
+        _lastPointerFrame = Time.frameCount;
 
         Vector2 worldPosition = _worldCamera.ScreenToWorldPoint(screenPosition);
 
